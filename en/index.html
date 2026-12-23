@@ -19,10 +19,8 @@
 <meta property="og:image" content="https://tekingxtra.com/assets/tekingxtra-logo.png">
 <link rel="icon" type="image/png" href="/assets/tekingxtra-logo.png">
 <meta name="description" content="I’ll build your website for free – modern, fast, perfect on mobile. See it first, then decide.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   body { font-family: 'Schibsted Grotesk', sans-serif; }
@@ -413,6 +411,7 @@
 
 <section class="relative z-[2] overflow-hidden bg-navy">
   <video class="cta-video absolute inset-0 w-full h-full object-cover opacity-80" autoplay muted playsinline aria-hidden="true">
+    <source src="/assets/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
     <source src="/assets/hero-video.mp4" type="video/mp4">
   </video>
   <div class="absolute inset-0 bg-gradient-to-b from-navy/85 via-navy/70 to-navy/85 md:bg-gradient-to-r md:from-navy/85 md:via-navy/50 md:to-navy/20" aria-hidden="true"></div>
@@ -691,7 +690,7 @@
       <h3>1. Controller</h3>
       <p>Márton Révész (TekingXtra), 2045 Törökbálint, Józsefhegyi utca 8., Hungary, <a href="mailto:reveszmarc@gmail.com">reveszmarc@gmail.com</a>, +36 70 234 8601.</p>
       <h3>2. Visiting this website</h3>
-      <p>This website uses <b>no cookies, analytics or tracking</b>; it only remembers your chosen language in your browser (local storage – not a cookie, no tracking). To display the page, your browser connects to the hosting provider (server logs: IP address, time, browser type – for security, kept briefly) and to Google Fonts (Google Ireland Ltd.). These providers can see your IP address. Legal basis: legitimate interest (Art. 6(1)(f) GDPR) in displaying the website securely.</p>
+      <p>This website uses <b>no cookies, analytics or tracking</b>; it only remembers your chosen language in your browser (local storage – not a cookie, no tracking). To display the page, your browser connects to the hosting provider (server logs: IP address, time, browser type – for security, kept briefly). Fonts are loaded from this website itself, not from a third party. The hosting provider can see your IP address. Legal basis: legitimate interest (Art. 6(1)(f) GDPR) in displaying the website securely.</p>
       <h3>3. Contact and demo requests</h3>
       <p>If you contact me by email or phone, I process your name, email address, phone number, details about your business, the content of your message and any materials you send (e.g. logo, photos). Purpose: answering your enquiry, preparing a free demo and a quote. Legal basis: steps prior to entering a contract (Art. 6(1)(b) GDPR) or legitimate interest (f). Retention: without an order at most 1 year; with an order for the term of the contract, accounting records for 8 years as required by law.</p>
       <h3>4. Preparing a free demo</h3>

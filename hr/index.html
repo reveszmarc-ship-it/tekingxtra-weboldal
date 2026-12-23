@@ -19,10 +19,8 @@
 <meta property="og:image" content="https://tekingxtra.com/assets/tekingxtra-logo.png">
 <link rel="icon" type="image/png" href="/assets/tekingxtra-logo.png">
 <meta name="description" content="Besplatno ti izrađujem web stranicu – modernu, brzu, savršenu na mobitelu. Prvo je pogledaš, onda odlučuješ.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   body { font-family: 'Schibsted Grotesk', sans-serif; }
@@ -413,6 +411,7 @@
 
 <section class="relative z-[2] overflow-hidden bg-navy">
   <video class="cta-video absolute inset-0 w-full h-full object-cover opacity-80" autoplay muted playsinline aria-hidden="true">
+    <source src="/assets/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
     <source src="/assets/hero-video.mp4" type="video/mp4">
   </video>
   <div class="absolute inset-0 bg-gradient-to-b from-navy/85 via-navy/70 to-navy/85 md:bg-gradient-to-r md:from-navy/85 md:via-navy/50 md:to-navy/20" aria-hidden="true"></div>
@@ -693,7 +692,7 @@
       <h3>1. Voditelj obrade</h3>
       <p>Márton Révész (TekingXtra), 2045 Törökbálint, Józsefhegyi utca 8., Mađarska, <a href="mailto:reveszmarc@gmail.com">reveszmarc@gmail.com</a>, +36 70 234 8601.</p>
       <h3>2. Posjet stranici</h3>
-      <p>Ova stranica <b>ne koristi kolačiće, analitiku ni alate za praćenje</b>. U tvom pregledniku pamti samo jezik koji odabereš (lokalna pohrana). To je strogo nužno za funkciju koju sam tražiš, pa za to nije potrebna privola. Za prikaz stranice tvoj se preglednik povezuje s pružateljem hostinga (zapisi poslužitelja: IP adresa, vrijeme, vrsta preglednika – radi sigurnosti, kratko vrijeme) i s Google Fontsom (Google Ireland Ltd.); ti pružatelji mogu vidjeti tvoju IP adresu. Pravna osnova: legitimni interes za siguran prikaz stranice (čl. 6. st. 1. t. f) GDPR-a).</p>
+      <p>Ova stranica <b>ne koristi kolačiće, analitiku ni alate za praćenje</b>. U tvom pregledniku pamti samo jezik koji odabereš (lokalna pohrana). To je strogo nužno za funkciju koju sam tražiš, pa za to nije potrebna privola. Za prikaz stranice tvoj se preglednik povezuje s pružateljem hostinga (zapisi poslužitelja: IP adresa, vrijeme, vrsta preglednika – radi sigurnosti, kratko vrijeme). Fontovi se učitavaju s ove stranice, a ne od treće strane; pružatelj hostinga može vidjeti tvoju IP adresu. Pravna osnova: legitimni interes za siguran prikaz stranice (čl. 6. st. 1. t. f) GDPR-a).</p>
       <h3>3. Kontakt i upit za demo</h3>
       <p>Ako mi se javiš e-poštom ili telefonom, obrađujem tvoje ime, e-adresu, broj telefona, podatke o tvojoj tvrtki, sadržaj poruke i materijale koje pošalješ (npr. logo, fotografije). Svrha: odgovor na upit, izrada besplatnog demoa i ponude. Pravna osnova: radnje prije sklapanja ugovora (čl. 6. st. 1. t. b) GDPR-a) ili legitimni interes (t. f). Rok čuvanja: bez narudžbe najviše 1 godinu; uz narudžbu za trajanja ugovora, a računovodstvene isprave 8 godina prema mađarskom zakonu.</p>
       <h3>4. Besplatni demo</h3>

@@ -19,10 +19,8 @@
 <meta property="og:image" content="https://tekingxtra.com/assets/tekingxtra-logo.png">
 <link rel="icon" type="image/png" href="/assets/tekingxtra-logo.png">
 <meta name="description" content="Te hago tu web gratis – moderna, rápida, perfecta en el móvil. Primero la ves, luego decides.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   body { font-family: 'Schibsted Grotesk', sans-serif; }
@@ -413,6 +411,7 @@
 
 <section class="relative z-[2] overflow-hidden bg-navy">
   <video class="cta-video absolute inset-0 w-full h-full object-cover opacity-80" autoplay muted playsinline aria-hidden="true">
+    <source src="/assets/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
     <source src="/assets/hero-video.mp4" type="video/mp4">
   </video>
   <div class="absolute inset-0 bg-gradient-to-b from-navy/85 via-navy/70 to-navy/85 md:bg-gradient-to-r md:from-navy/85 md:via-navy/50 md:to-navy/20" aria-hidden="true"></div>
@@ -702,7 +701,7 @@
       <h3>1. Responsable del tratamiento</h3>
       <p>Márton Révész (TekingXtra), 2045 Törökbálint, Józsefhegyi utca 8., Hungría, <a href="mailto:reveszmarc@gmail.com">reveszmarc@gmail.com</a>, +36 70 234 8601.</p>
       <h3>2. Visita a la web</h3>
-      <p>Esta web <b>no usa cookies, analítica ni herramientas de seguimiento</b>. Solo guarda en tu navegador el idioma que eliges (almacenamiento local). Es estrictamente necesario para la función que tú pides, por eso no requiere consentimiento (art. 22.2 LSSI-CE). Para mostrar la página, tu navegador se conecta al proveedor de alojamiento (registros del servidor: dirección IP, hora, tipo de navegador – por seguridad, durante poco tiempo) y a Google Fonts (Google Ireland Ltd.); estos proveedores pueden ver tu dirección IP. Base jurídica: interés legítimo en mostrar la web de forma segura (art. 6.1.f RGPD).</p>
+      <p>Esta web <b>no usa cookies, analítica ni herramientas de seguimiento</b>. Solo guarda en tu navegador el idioma que eliges (almacenamiento local). Es estrictamente necesario para la función que tú pides, por eso no requiere consentimiento (art. 22.2 LSSI-CE). Para mostrar la página, tu navegador se conecta al proveedor de alojamiento (registros del servidor: dirección IP, hora, tipo de navegador – por seguridad, durante poco tiempo). Las fuentes se cargan desde esta misma web, no desde un tercero; el proveedor de alojamiento puede ver tu dirección IP. Base jurídica: interés legítimo en mostrar la web de forma segura (art. 6.1.f RGPD).</p>
       <h3>3. Contacto y solicitud de demo</h3>
       <p>Si me escribes o me llamas, trato tu nombre, email, teléfono, los datos de tu negocio, el contenido de tu mensaje y los materiales que me envíes (p. ej. logotipo, fotos). Finalidad: responderte y preparar una demo gratuita y un presupuesto. Base jurídica: medidas precontractuales (art. 6.1.b RGPD) o interés legítimo (art. 6.1.f). Conservación: sin encargo, como máximo 1 año; con encargo, durante el contrato y, para la documentación contable, 8 años según la ley húngara.</p>
       <h3>4. Demo gratuita</h3>

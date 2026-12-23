@@ -19,10 +19,8 @@
 <meta property="og:image" content="https://tekingxtra.com/assets/tekingxtra-logo.png">
 <link rel="icon" type="image/png" href="/assets/tekingxtra-logo.png">
 <meta name="description" content="Ingyen elkészítem a weboldaladat – modern, gyors, telefonon is tökéletes. Előbb megnézed, aztán döntesz.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   body { font-family: 'Schibsted Grotesk', sans-serif; }
@@ -413,6 +411,7 @@
 
 <section class="relative z-[2] overflow-hidden bg-navy">
   <video class="cta-video absolute inset-0 w-full h-full object-cover opacity-80" autoplay muted playsinline aria-hidden="true">
+    <source src="/assets/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
     <source src="/assets/hero-video.mp4" type="video/mp4">
   </video>
   <div class="absolute inset-0 bg-gradient-to-b from-navy/85 via-navy/70 to-navy/85 md:bg-gradient-to-r md:from-navy/85 md:via-navy/50 md:to-navy/20" aria-hidden="true"></div>
@@ -689,7 +688,7 @@
       <h3>1. Adatkezelő</h3>
       <p>Révész Márton (TekingXtra), 2045 Törökbálint, Józsefhegyi utca 8., <a href="mailto:reveszmarc@gmail.com">reveszmarc@gmail.com</a>, +36 70 234 8601.</p>
       <h3>2. A weboldal látogatása</h3>
-      <p>Az oldal <b>nem használ sütiket (cookie-kat), analitikát vagy követőkódot</b>; a böngésződben csak a választott nyelvet jegyzi meg (helyi tárolás – ez nem süti, és nem szolgál követésre). A megjelenítéshez a böngésződ kapcsolódik a tárhelyszolgáltatóhoz (szervernapló: IP-cím, időpont, böngészőtípus – biztonsági célból, rövid ideig) és a Google Fonts betűtípus-szolgáltatáshoz (Google Ireland Ltd.). Ezek a szolgáltatók láthatják az IP-címedet. Jogalap: jogos érdek (GDPR 6. cikk (1) f) – a weboldal biztonságos megjelenítése.</p>
+      <p>Az oldal <b>nem használ sütiket (cookie-kat), analitikát vagy követőkódot</b>; a böngésződben csak a választott nyelvet jegyzi meg (helyi tárolás – ez nem süti, és nem szolgál követésre). A megjelenítéshez a böngésződ kapcsolódik a tárhelyszolgáltatóhoz (szervernapló: IP-cím, időpont, böngészőtípus – biztonsági célból, rövid ideig). A betűtípusok erről a weboldalról töltődnek be, nem külső szolgáltatótól. A tárhelyszolgáltató láthatja az IP-címedet. Jogalap: jogos érdek (GDPR 6. cikk (1) f) – a weboldal biztonságos megjelenítése.</p>
       <h3>3. Kapcsolatfelvétel és demóigénylés</h3>
       <p>Ha e-mailben vagy telefonon megkeresel, kezelem a neved, e-mail-címed, telefonszámod, a vállalkozásod adatait, az üzeneted tartalmát és az átküldött anyagokat (pl. logó, fotók). Cél: a kérdéseid megválaszolása, ingyenes demó és árajánlat készítése. Jogalap: szerződéskötést megelőző lépések (GDPR 6. cikk (1) b), illetve jogos érdek (f). Megőrzés: ha nem jön létre megbízás, legfeljebb 1 évig; megbízás esetén a szerződés idejére, a számviteli bizonylatokat a törvényi előírás szerint 8 évig.</p>
       <h3>4. Ingyenes demó készítése</h3>
