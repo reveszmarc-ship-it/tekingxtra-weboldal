@@ -591,6 +591,49 @@
     </div>
     <div class="mt-10 grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
     <div class="reveal flex">
+      <div class="lf" id="jelentkezes">
+        <form class="lf-form" id="leadForm" action="https://formsubmit.co/reveszmarc@gmail.com" method="POST" novalidate>
+          <h3 class="lf-title">Rövid jelentkezés</h3>
+          <p class="lf-sub">Egy perc az egész. Néhány napon belül e-mailben küldöm a weboldalad linkjét.</p>
+          <input type="hidden" name="_cc" value="marton@tekingxtraweb.com">
+          <input type="hidden" name="_subject" value="Új jelentkezés – tekingxtra.com (HU űrlap)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://tekingxtra.com/elonezet/?lang=hu&koszonjuk=1">
+          <input type="hidden" name="forras" value="tekingxtra.com/hu – főoldali űrlap">
+          <input type="text" name="_honey" class="lf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="lf-field">
+            <label for="lf-nev">Neved</label>
+            <input id="lf-nev" name="nev" type="text" autocomplete="name" required maxlength="120" aria-describedby="lf-nev-e">
+            <p class="lf-err" id="lf-nev-e" hidden>Írd be a neved.</p>
+          </div>
+          <div class="lf-row">
+            <div class="lf-field">
+              <label for="lf-email">E-mail-címed</label>
+              <input id="lf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="lf-email-e">
+              <p class="lf-err" id="lf-email-e" hidden>Írj be egy érvényes e-mail-címet.</p>
+            </div>
+            <div class="lf-field">
+              <label for="lf-telefon">Telefonszámod <span class="lf-opt">(nem kötelező)</span></label>
+              <input id="lf-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+            </div>
+          </div>
+          <div class="lf-field">
+            <label for="lf-vallalkozas">Mivel foglalkozik a vállalkozásod?</label>
+            <textarea id="lf-vallalkozas" name="vallalkozas" rows="3" required maxlength="600" placeholder="pl. fodrászat Budapesten" aria-describedby="lf-vallalkozas-e"></textarea>
+            <p class="lf-err" id="lf-vallalkozas-e" hidden>Írd le pár szóban, mivel foglalkozik a vállalkozásod.</p>
+          </div>
+          <button type="submit" class="lf-btn"><span class="lf-btn-t">Kérem az ingyenes weboldalt</span></button>
+          <p class="lf-fail" role="alert" hidden>Nem sikerült elküldeni. Próbáld újra, vagy írj a reveszmarc@gmail.com címre.</p>
+          <p class="lf-note">Az adataidat csak a weboldalad elkészítéséhez és a válaszhoz használom. Az űrlapot a FormSubmit szolgáltatás továbbítja e-mailben. Részletek: <a href="#privacy" data-legal="privacy">Adatvédelem</a>.</p>
+        </form>
+        <div class="lf-thanks" role="status" tabindex="-1" hidden>
+          <svg class="lf-check" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.5 24.5l6.5 6.5 12.5-13.5"/></svg>
+          <h3 class="lf-title">Köszönöm, megkaptam!</h3>
+          <p class="lf-sub">Néhány napon belül e-mailben küldöm a weboldalad linkjét.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal flex">
       <div class="flex flex-col w-full rounded-2xl border border-line bg-paper p-6 md:p-7">
         <h3 class="text-[18px] font-semibold text-navy" data-i18n="needTitle">Mire van szükségem a weboldaladhoz?</h3>
         <ul class="mt-4 space-y-3 text-[15px] text-slate2">
@@ -603,10 +646,11 @@
           <li class="flex items-start gap-3"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-cta-soft text-cta grid place-items-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span data-i18n="need7">Mikorra szeretnéd</span></li>
         </ul>
         <p class="mt-4 mb-6 text-[13px] text-slate-600" data-i18n="needNote">Valami hiányzik? Nem gond – a vázlatban jelölöm.</p>
-        <div class="mt-auto flex flex-wrap gap-3"><a href="https://m.me/tekingxtra" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-navy hover:bg-cta-dark text-white font-medium px-6 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg><span data-i18n="ctaMsg">Írj Messengeren</span></a><a href="mailto:reveszmarc@gmail.com" class="inline-flex items-center gap-2 bg-cta hover:bg-cta-dark text-white font-medium px-6 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span data-i18n="ctaDemo">Ingyenes weboldalt kérek</span></a></div>
+        <div class="mt-auto flex flex-wrap gap-3"><a href="https://m.me/tekingxtra" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-navy hover:bg-cta-dark text-white font-medium px-6 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg><span data-i18n="ctaMsg">Írj Messengeren</span></a></div>
       </div>
     </div>
-    <div class="reveal grid grid-cols-2 gap-3 sm:gap-4 auto-rows-fr h-full">
+    </div>
+    <div class="reveal mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-fr">
       <a href="mailto:reveszmarc@gmail.com" class="col-span-2 sm:col-span-1 group rounded-2xl border border-line bg-white p-5 sm:p-6 transition-all duration-200 hover:border-cta hover:-translate-y-0.5 hover:shadow-md cursor-pointer">
         <svg class="w-6 h-6 text-cta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
         <p class="mt-4 text-[14px] text-slate2" data-i18n="cEmail">E-mail</p>
@@ -628,7 +672,6 @@
         <div class="mt-2 flex items-center gap-2"><a href="https://www.facebook.com/tekingxtra" target="_blank" rel="noopener" aria-label="TekingXtra – Facebook" title="Facebook" class="w-10 h-10 rounded-xl grid place-items-center bg-cta-soft text-navy hover:bg-[#1877F2] hover:text-white hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/tekingxtra_hu/" target="_blank" rel="noopener" aria-label="TekingXtra – Instagram" title="Instagram" class="w-10 h-10 rounded-xl grid place-items-center bg-cta-soft text-navy hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@tekingxtra_hu" target="_blank" rel="noopener" aria-label="TekingXtra – TikTok" title="TikTok" class="w-10 h-10 rounded-xl grid place-items-center bg-cta-soft text-navy hover:bg-black hover:text-white hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.2c-1.5 0-2.9-.5-4-1.2v6.3A5.8 5.8 0 1110.7 9.5v3.3a2.6 2.6 0 102.4 2.6V3h3.4z" fill="currentColor"/></svg></a></div>
         <p class="mt-2 text-[13px] text-slate2">@tekingxtra_hu</p>
       </div>
-    </div>
     </div>
   </div>
 </section>
@@ -691,15 +734,19 @@
       <p>Az oldal <b>nem használ sütiket (cookie-kat), analitikát vagy követőkódot</b>; a böngésződben csak a választott nyelvet jegyzi meg (helyi tárolás – ez nem süti, és nem szolgál követésre). A megjelenítéshez a böngésződ kapcsolódik a tárhelyszolgáltatóhoz (szervernapló: IP-cím, időpont, böngészőtípus – biztonsági célból, rövid ideig). A betűtípusok erről a weboldalról töltődnek be, nem külső szolgáltatótól. A tárhelyszolgáltató láthatja az IP-címedet. Jogalap: jogos érdek (GDPR 6. cikk (1) f) – a weboldal biztonságos megjelenítése.</p>
       <h3>3. Kapcsolatfelvétel és demóigénylés</h3>
       <p>Ha e-mailben vagy telefonon megkeresel, kezelem a neved, e-mail-címed, telefonszámod, a vállalkozásod adatait, az üzeneted tartalmát és az átküldött anyagokat (pl. logó, fotók). Cél: a kérdéseid megválaszolása, ingyenes demó és árajánlat készítése. Jogalap: szerződéskötést megelőző lépések (GDPR 6. cikk (1) b), illetve jogos érdek (f). Megőrzés: ha nem jön létre megbízás, legfeljebb 1 évig; megbízás esetén a szerződés idejére, a számviteli bizonylatokat a törvényi előírás szerint 8 évig.</p>
-      <h3>4. Ingyenes demó készítése</h3>
+      <h3>4. Jelentkezési űrlap a weboldalon</h3>
+      <p>Ha a weboldalon lévő űrlapon jelentkezel, a megadott adatokat kezelem: a neved, az e-mail-címed, a telefonszámod (ha megadod), és amit a vállalkozásodról írsz. Cél: kapcsolatfelvétel, az ingyenes weboldal (demó) elkészítése és az ajánlat. Az űrlapot a FormSubmit (formsubmit.co) külső szolgáltatás továbbítja e-mailben a reveszmarc@gmail.com és a marton@tekingxtraweb.com címre; a böngésződ csak az elküldéskor kapcsolódik hozzá. Jogalap: a kérésedre történő, szerződéskötést megelőző lépések (GDPR 6. cikk (1) b). Megőrzés: ha nem jön létre megbízás, legfeljebb 1 évig.</p>
+      <h3>5. Jelentkezés Facebook- vagy Instagram-hirdetés űrlapján</h3>
+      <p>Ha egy Facebook- vagy Instagram-hirdetésem űrlapján (a Meta „azonnali űrlapján”) jelentkezel, ezeket az adatokat kapom meg: a neved, az e-mail-címed, a telefonszámod, és a válaszod arra, hogy mivel foglalkozik a vállalkozásod. Az űrlapot a Meta Platforms Ireland Ltd. üzemelteti; a mezőket a Meta előre kitöltheti a fiókod adataival, elküldés előtt átírhatod őket. Cél: kapcsolatfelvétel, az ingyenes weboldal (demó) elkészítése és az ajánlat – hírlevélre vagy más célra nem használom, és nem adom tovább. Jogalap: a kérésedre történő, szerződéskötést megelőző lépések (GDPR 6. cikk (1) b). Megőrzés: ha nem jön létre megbízás, legfeljebb 1 évig, utána törlöm; a Meta rendszerében a jelentkezések a Meta szabályai szerint, jelenleg 90 napig érhetők el. Hozzáfér: Révész Márton és a 8. pontban felsorolt adatfeldolgozók. A Meta saját adatkezeléséről a Meta tájékoztatója szól: <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">facebook.com/privacy/policy</a>.</p>
+      <h3>6. Ingyenes demó készítése</h3>
       <p>A demóhoz a vállalkozás nyilvánosan elérhető adatait is felhasználhatom (pl. meglévő weboldal, közösségi média, nyilvános értékelések). A demót nem teszem közzé, csak az érintett vállalkozásnak küldöm el. Jogalap: jogos érdek (GDPR 6. cikk (1) f). Bármikor kérheted, hogy ne keresselek többé, és törlöm az adataidat.</p>
-      <h3>5. E-mailek feldolgozása mesterséges intelligenciával</h3>
+      <h3>7. E-mailek feldolgozása mesterséges intelligenciával</h3>
       <p>A beérkező e-maileket automatizált eszközzel (n8n, valamint az Anthropic Claude MI-szolgáltatása) rendszerezem, és válaszvázlatokat készítek velük. Minden választ személyesen nézek át és küldök el – automatizált döntéshozatal nem történik.</p>
-      <h3>6. Adatfeldolgozók és adattovábbítás</h3>
-      <p>Google (Gmail, Google Drive – Google Ireland Ltd.), Anthropic (MI-feldolgozás), valamint a tárhelyszolgáltató (GitHub, Inc., USA; a domain és a DNS: Netlify, Inc., USA). Egyes szolgáltatók az EU-n kívül (pl. USA) is kezelhetnek adatokat; ilyenkor az adattovábbítás megfelelő garanciák (pl. EU–USA adatvédelmi keretrendszer, általános szerződési feltételek) alapján történik. Az adataidat nem adom el, és reklámcélra nem adom tovább.</p>
-      <h3>7. A jogaid</h3>
+      <h3>8. Adatfeldolgozók és adattovábbítás</h3>
+      <p>Google (Gmail, Google Drive – Google Ireland Ltd.), Anthropic (MI-feldolgozás), FormSubmit (a weboldali űrlap továbbítása e-mailben), Meta Platforms Ireland Ltd. (hirdetési űrlap), valamint a tárhelyszolgáltató (GitHub, Inc., USA; a domain és a DNS: Netlify, Inc., USA). Egyes szolgáltatók az EU-n kívül (pl. USA) is kezelhetnek adatokat; ilyenkor az adattovábbítás megfelelő garanciák (pl. EU–USA adatvédelmi keretrendszer, általános szerződési feltételek) alapján történik. Az adataidat nem adom el, és reklámcélra nem adom tovább.</p>
+      <h3>9. A jogaid</h3>
       <p>Kérhetsz tájékoztatást és hozzáférést, helyesbítést, törlést, az adatkezelés korlátozását, adathordozhatóságot, és tiltakozhatsz a jogos érdeken alapuló adatkezelés ellen. Írj a <a href="mailto:reveszmarc@gmail.com">reveszmarc@gmail.com</a> címre – legkésőbb egy hónapon belül válaszolok. Panasszal fordulhatsz a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9–11., <a href="https://www.naih.hu" target="_blank" rel="noopener">naih.hu</a>), a lakóhelyed szerinti adatvédelmi hatósághoz vagy bírósághoz.</p>
-      <p class="legal-date">Hatályos: 2026. október 25.</p>
+      <p class="legal-date">Hatályos: <span class="missing">az élesítés napja</span></p>
     </div>
     
   </div>
@@ -1230,6 +1277,44 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 } else {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 }
+</script>
+<script>
+/* Jelentkezési űrlap: ellenőrzés + küldés a FormSubmit AJAX-végpontjára (JS nélkül sima POST megy) */
+(() => {
+  const form = document.getElementById('leadForm'); if (!form) return;
+  const box = form.parentElement, thanks = box.querySelector('.lf-thanks');
+  const btn = form.querySelector('.lf-btn'), btnT = form.querySelector('.lf-btn-t'), fail = form.querySelector('.lf-fail');
+  const label = btnT.textContent, sending = "Küldés…";
+  const req = [...form.querySelectorAll('[required]')];
+  const ok = (el) => el.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) : el.value.trim().length > 1;
+  const mark = (el, shake) => {
+    const good = ok(el), err = document.getElementById(el.id + '-e');
+    el.classList.toggle('lf-bad', !good); el.setAttribute('aria-invalid', String(!good)); if (err) err.hidden = good;
+    if (!good && shake) { el.classList.remove('lf-shake'); void el.offsetWidth; el.classList.add('lf-shake'); }
+    return good;
+  };
+  req.forEach((el) => {
+    el.addEventListener('blur', () => { if (el.value.trim()) mark(el, false); });
+    el.addEventListener('input', () => { if (el.classList.contains('lf-bad')) mark(el, false); });
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = req.filter((el) => !mark(el, true));
+    if (bad.length) { bad[0].focus(); return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data._honey) return;
+    delete data._next;
+    fail.hidden = true; btn.disabled = true; btnT.textContent = sending;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/reveszmarc@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error('send');
+      form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
+    } catch (x) {
+      fail.hidden = false; btn.disabled = false; btnT.textContent = label;
+    }
+  });
+})();
 </script>
 </body>
 </html>

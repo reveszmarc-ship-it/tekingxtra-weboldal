@@ -591,6 +591,49 @@
     </div>
     <div class="mt-10 grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
     <div class="reveal flex">
+      <div class="lf" id="jelentkezes">
+        <form class="lf-form" id="leadForm" action="https://formsubmit.co/reveszmarc@gmail.com" method="POST" novalidate>
+          <h3 class="lf-title">Quick request</h3>
+          <p class="lf-sub">It takes a minute. Within a few days I’ll email you the link to your website.</p>
+          <input type="hidden" name="_cc" value="marton@tekingxtraweb.com">
+          <input type="hidden" name="_subject" value="New request – tekingxtra.com (EN form)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://tekingxtra.com/elonezet/?lang=en&koszonjuk=1">
+          <input type="hidden" name="forras" value="tekingxtra.com/en – homepage form">
+          <input type="text" name="_honey" class="lf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="lf-field">
+            <label for="lf-nev">Your name</label>
+            <input id="lf-nev" name="nev" type="text" autocomplete="name" required maxlength="120" aria-describedby="lf-nev-e">
+            <p class="lf-err" id="lf-nev-e" hidden>Enter your name.</p>
+          </div>
+          <div class="lf-row">
+            <div class="lf-field">
+              <label for="lf-email">Your email address</label>
+              <input id="lf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="lf-email-e">
+              <p class="lf-err" id="lf-email-e" hidden>Enter a valid email address.</p>
+            </div>
+            <div class="lf-field">
+              <label for="lf-telefon">Your phone number <span class="lf-opt">(optional)</span></label>
+              <input id="lf-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+            </div>
+          </div>
+          <div class="lf-field">
+            <label for="lf-vallalkozas">What does your business do?</label>
+            <textarea id="lf-vallalkozas" name="vallalkozas" rows="3" required maxlength="600" placeholder="e.g. hair salon in Zurich" aria-describedby="lf-vallalkozas-e"></textarea>
+            <p class="lf-err" id="lf-vallalkozas-e" hidden>Tell me in a few words what your business does.</p>
+          </div>
+          <button type="submit" class="lf-btn"><span class="lf-btn-t">Get my free website</span></button>
+          <p class="lf-fail" role="alert" hidden>Sending didn’t work. Try again, or write to reveszmarc@gmail.com.</p>
+          <p class="lf-note">I only use your details to build your website and to reply to you. The form is forwarded by email via the FormSubmit service. Details: <a href="#privacy" data-legal="privacy">Privacy</a>.</p>
+        </form>
+        <div class="lf-thanks" role="status" tabindex="-1" hidden>
+          <svg class="lf-check" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.5 24.5l6.5 6.5 12.5-13.5"/></svg>
+          <h3 class="lf-title">Thanks, got it!</h3>
+          <p class="lf-sub">Within a few days I’ll email you the link to your website.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal flex">
       <div class="flex flex-col w-full rounded-2xl border border-line bg-paper p-6 md:p-7">
         <h3 class="text-[18px] font-semibold text-navy" data-i18n="needTitle">What I need for your website</h3>
         <ul class="mt-4 space-y-3 text-[15px] text-slate2">
@@ -603,10 +646,11 @@
           <li class="flex items-start gap-3"><span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-cta-soft text-cta grid place-items-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span data-i18n="need7">When you need it by</span></li>
         </ul>
         <p class="mt-4 mb-6 text-[13px] text-slate-600" data-i18n="needNote">Something missing? No problem. I’ll mark it in the draft.</p>
-        <div class="mt-auto flex flex-wrap gap-3"><a href="https://m.me/61595403426596" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-navy hover:bg-cta-dark text-white font-medium px-6 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg><span data-i18n="ctaMsg">Message me on Messenger</span></a><a href="mailto:reveszmarc@gmail.com" class="inline-flex items-center gap-2 bg-cta hover:bg-cta-dark text-white font-medium px-6 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><span data-i18n="ctaDemo">Get a free website</span></a></div>
+        <div class="mt-auto flex flex-wrap gap-3"><a href="https://m.me/61595403426596" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-navy hover:bg-cta-dark text-white font-medium px-6 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6l-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg><span data-i18n="ctaMsg">Message me on Messenger</span></a></div>
       </div>
     </div>
-    <div class="reveal grid grid-cols-2 gap-3 sm:gap-4 auto-rows-fr h-full">
+    </div>
+    <div class="reveal mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-fr">
       <a href="mailto:reveszmarc@gmail.com" class="col-span-2 sm:col-span-1 group rounded-2xl border border-line bg-white p-5 sm:p-6 transition-all duration-200 hover:border-cta hover:-translate-y-0.5 hover:shadow-md cursor-pointer">
         <svg class="w-6 h-6 text-cta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
         <p class="mt-4 text-[14px] text-slate2" data-i18n="cEmail">Email</p>
@@ -628,7 +672,6 @@
         <div class="mt-2 flex items-center gap-2"><a href="https://www.facebook.com/tekingxtra" target="_blank" rel="noopener" aria-label="TekingXtra – Facebook" title="Facebook" class="w-10 h-10 rounded-xl grid place-items-center bg-cta-soft text-navy hover:bg-[#1877F2] hover:text-white hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/tekingxtra_hu/" target="_blank" rel="noopener" aria-label="TekingXtra – Instagram" title="Instagram" class="w-10 h-10 rounded-xl grid place-items-center bg-cta-soft text-navy hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@tekingxtra_hu" target="_blank" rel="noopener" aria-label="TekingXtra – TikTok" title="TikTok" class="w-10 h-10 rounded-xl grid place-items-center bg-cta-soft text-navy hover:bg-black hover:text-white hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cta"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.2c-1.5 0-2.9-.5-4-1.2v6.3A5.8 5.8 0 1110.7 9.5v3.3a2.6 2.6 0 102.4 2.6V3h3.4z" fill="currentColor"/></svg></a></div>
         <p class="mt-2 text-[13px] text-slate2">@tekingxtra_hu</p>
       </div>
-    </div>
     </div>
   </div>
 </section>
@@ -693,15 +736,19 @@
       <p>This website uses <b>no cookies, analytics or tracking</b>; it only remembers your chosen language in your browser (local storage – not a cookie, no tracking). To display the page, your browser connects to the hosting provider (server logs: IP address, time, browser type – for security, kept briefly). Fonts are loaded from this website itself, not from a third party. The hosting provider can see your IP address. Legal basis: legitimate interest (Art. 6(1)(f) GDPR) in displaying the website securely.</p>
       <h3>3. Contact and demo requests</h3>
       <p>If you contact me by email or phone, I process your name, email address, phone number, details about your business, the content of your message and any materials you send (e.g. logo, photos). Purpose: answering your enquiry, preparing a free demo and a quote. Legal basis: steps prior to entering a contract (Art. 6(1)(b) GDPR) or legitimate interest (f). Retention: without an order at most 1 year; with an order for the term of the contract, accounting records for 8 years as required by law.</p>
-      <h3>4. Preparing a free demo</h3>
+      <h3>4. Request form on this website</h3>
+      <p>If you fill in the form on this website, I process the details you enter: your name, email address, phone number (if provided) and what you write about your business. Purpose: contacting you, building the free website (demo) and preparing a quote. The form is forwarded by email to reveszmarc@gmail.com and marton@tekingxtraweb.com via the external service FormSubmit (formsubmit.co); your browser only connects to it when you send the form. Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR). Retention: without an order at most 1 year.</p>
+      <h3>5. Requests through a form in a Facebook or Instagram ad</h3>
+      <p>If you fill in the form in one of my Facebook or Instagram ads (a Meta instant form), I receive these details: your name, email address, phone number and your answer to what your business does. The form is operated by Meta Platforms Ireland Ltd.; Meta may prefill the fields from your account, and you can change them before sending. Purpose: contacting you, building the free website (demo) and preparing a quote – not for newsletters or any other purpose, and I do not pass the details on. Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR). Retention: without an order at most 1 year, after which I delete the details; in Meta’s system the requests remain available under Meta’s rules, currently for 90 days. Access: Márton Révész and the processors listed in section 8. Meta’s own processing is described in Meta’s privacy policy: <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">facebook.com/privacy/policy</a>.</p>
+      <h3>6. Preparing a free demo</h3>
       <p>For a demo I may use publicly available information about your business (e.g. existing website, social media, public reviews). The demo is not published; it is only sent to the business concerned. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). You can ask me at any time not to contact you again, and I will delete your data.</p>
-      <h3>5. Email processing with artificial intelligence</h3>
+      <h3>7. Email processing with artificial intelligence</h3>
       <p>I sort incoming emails with automated tools (n8n and Anthropic's Claude AI service) and use them to prepare reply drafts. I review and send every reply personally – no automated decision-making takes place.</p>
-      <h3>6. Processors and data transfers</h3>
-      <p>Google (Gmail, Google Drive – Google Ireland Ltd.), Anthropic (AI processing) and the hosting provider (GitHub, Inc., USA; domain and DNS: Netlify, Inc., USA). Some providers also process data outside the EU (e.g. USA); such transfers rely on appropriate safeguards (e.g. EU-US Data Privacy Framework, standard contractual clauses). I do not sell your data or pass it on for advertising.</p>
-      <h3>7. Your rights</h3>
+      <h3>8. Processors and data transfers</h3>
+      <p>Google (Gmail, Google Drive – Google Ireland Ltd.), Anthropic (AI processing), FormSubmit (forwarding the website form by email), Meta Platforms Ireland Ltd. (ad form) and the hosting provider (GitHub, Inc., USA; domain and DNS: Netlify, Inc., USA). Some providers also process data outside the EU (e.g. USA); such transfers rely on appropriate safeguards (e.g. EU-US Data Privacy Framework, standard contractual clauses). I do not sell your data or pass it on for advertising.</p>
+      <h3>9. Your rights</h3>
       <p>You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing based on legitimate interests. Write to <a href="mailto:reveszmarc@gmail.com">reveszmarc@gmail.com</a> – I will reply within one month at the latest. You may also lodge a complaint with a data protection authority, e.g. the Hungarian NAIH (<a href="https://www.naih.hu" target="_blank" rel="noopener">naih.hu</a>) or the authority where you live.</p>
-      <p class="legal-date">Effective: 25 October 2026 · In case of discrepancies, the Hungarian version prevails.</p>
+      <p class="legal-date">Effective: <span class="missing">date of publication</span> · In case of discrepancies, the Hungarian version prevails.</p>
     </div>
     
   </div>
@@ -1255,6 +1302,44 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 } else {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 }
+</script>
+<script>
+/* Jelentkezési űrlap: ellenőrzés + küldés a FormSubmit AJAX-végpontjára (JS nélkül sima POST megy) */
+(() => {
+  const form = document.getElementById('leadForm'); if (!form) return;
+  const box = form.parentElement, thanks = box.querySelector('.lf-thanks');
+  const btn = form.querySelector('.lf-btn'), btnT = form.querySelector('.lf-btn-t'), fail = form.querySelector('.lf-fail');
+  const label = btnT.textContent, sending = "Sending…";
+  const req = [...form.querySelectorAll('[required]')];
+  const ok = (el) => el.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) : el.value.trim().length > 1;
+  const mark = (el, shake) => {
+    const good = ok(el), err = document.getElementById(el.id + '-e');
+    el.classList.toggle('lf-bad', !good); el.setAttribute('aria-invalid', String(!good)); if (err) err.hidden = good;
+    if (!good && shake) { el.classList.remove('lf-shake'); void el.offsetWidth; el.classList.add('lf-shake'); }
+    return good;
+  };
+  req.forEach((el) => {
+    el.addEventListener('blur', () => { if (el.value.trim()) mark(el, false); });
+    el.addEventListener('input', () => { if (el.classList.contains('lf-bad')) mark(el, false); });
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = req.filter((el) => !mark(el, true));
+    if (bad.length) { bad[0].focus(); return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data._honey) return;
+    delete data._next;
+    fail.hidden = true; btn.disabled = true; btnT.textContent = sending;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/reveszmarc@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error('send');
+      form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
+    } catch (x) {
+      fail.hidden = false; btn.disabled = false; btnT.textContent = label;
+    }
+  });
+})();
 </script>
 </body>
 </html>
