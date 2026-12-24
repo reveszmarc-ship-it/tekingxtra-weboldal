@@ -123,7 +123,7 @@
     <div class="thanks" id="thanks">
       <h2 data-t="tH">Köszönöm, megkaptam!</h2>
       <p data-t="tP">Néhány napon belül e-mailben küldöm a weboldalad linkjét. Ha addig kérdésed van: reveszmarc@gmail.com</p>
-      <p><a href="/" data-t="tBack">Vissza a főoldalra</a></p>
+      <p><a href="/hu/" id="tBackLink" data-t="tBack">Vissza a főoldalra</a></p>
     </div>
   </section>
 </main>
@@ -173,9 +173,10 @@
 
   // Jogi szövegek (Impresszum / Adatvédelem / ÁSZF): a főoldal azonos nyelvű változatából töltjük be, felugró ablakban
   var PAGE = { hu:'/hu/', de:'/', en:'/en/' }[lang];
+  var backLink = document.getElementById('tBackLink'); if (backLink) backLink.setAttribute('href', PAGE);
   var FORMNOTE = {
     hu:'<b>Az előnézet-űrlapról:</b> az itt megadott adatokat (vállalkozás neve, város/ország, e-mail-cím, és ha megadod: weboldal, telefon, üzenet) kizárólag az ingyenes előnézet elkészítéséhez és a válaszhoz használom. Az űrlapot a FormSubmit (formsubmit.co) külső szolgáltatás továbbítja e-mailben a reveszmarc@gmail.com és a marton@tekingxtraweb.com címre. Jogalap: a kérésedre történő, szerződést előkészítő lépés (GDPR 6. cikk (1) b)).',
-    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name des Betriebs, Ort/Land, E-Mail-Adresse und, falls angegeben, Website, Telefon, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular wird über den externen Dienst FormSubmit (formsubmit.co) per E-Mail an reveszmarc@gmail.com und marton@tekingxtraweb.com übermittelt. Rechtsgrundlage: vorvertragliche Maßnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
+    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name des Betriebs, Ort/Land, E-Mail-Adresse und, falls angegeben, Website, Telefon, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular wird über den externen Dienst FormSubmit (formsubmit.co) per E-Mail an reveszmarc@gmail.com und marton@tekingxtraweb.com übermittelt. Rechtsgrundlage: vorvertragliche Massnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
     en:'<b>About the preview form:</b> the details you enter here (business name, city/country, email address and, if provided, website, phone, message) are used only to create your free preview and to reply to you. The form is forwarded by email to reveszmarc@gmail.com and marton@tekingxtraweb.com via the external service FormSubmit (formsubmit.co). Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).'
   }[lang];
   var legalReady = null;
@@ -187,7 +188,7 @@
         d.querySelectorAll('[data-ll]').forEach(function(el){ el.classList.toggle('on', el.getAttribute('data-ll') === lang); });
         if (!d.querySelector('[data-ll].on')) { var f = d.querySelector('[data-ll]'); if (f) f.classList.add('on'); }
         if (k === 'privacy') { var n = document.createElement('p'); n.className = 'legal-form'; n.innerHTML = FORMNOTE; var body = d.querySelector('[data-ll].on') || d.querySelector('.legal-body'); var lead = body.querySelector('.legal-lead'); if (lead) lead.insertAdjacentElement('afterend', n); else body.prepend(n); }
-        d.querySelector('.legal-x').setAttribute('aria-label', { hu:'Bezárás', de:'Schließen', en:'Close' }[lang]);
+        d.querySelector('.legal-x').setAttribute('aria-label', { hu:'Bezárás', de:'Schliessen', en:'Close' }[lang]);
         var node = document.importNode(d, true); document.body.appendChild(node);
         node.querySelector('.legal-x').addEventListener('click', function(){ node.close(); });
         node.addEventListener('click', function(e){ if (e.target === node) node.close(); });
