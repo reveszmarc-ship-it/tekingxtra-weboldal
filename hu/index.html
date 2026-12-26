@@ -238,7 +238,7 @@
   .mnav.open a { opacity: 1; transform: none; }
   .mnav.open a:nth-child(1) { transition-delay: .18s; } .mnav.open a:nth-child(2) { transition-delay: .24s; } .mnav.open a:nth-child(3) { transition-delay: .30s; }
   .mnav.open a:nth-child(4) { transition-delay: .36s; } .mnav.open a:nth-child(5) { transition-delay: .42s; } .mnav.open a:nth-child(6) { transition-delay: .48s; }
-  .mnav.open a:nth-child(7) { transition-delay: .54s; }
+  .mnav.open a:nth-child(7) { transition-delay: .54s; } .mnav.open a:nth-child(8) { transition-delay: .60s; }
   .mnav-mono { position: absolute; right: -40px; bottom: -40px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 300px; line-height: 1;
     color: transparent; -webkit-text-stroke: 1.2px rgba(147,197,253,.18); opacity: 0; transform: translateY(40px) rotate(-6deg); transition: opacity .8s ease .3s, transform 1.1s cubic-bezier(.2,.8,.2,1) .3s; pointer-events: none; }
   .mnav.open .mnav-mono { opacity: 1; transform: none; animation: mdBreath 9s ease-in-out 1.4s infinite; }
@@ -317,6 +317,10 @@
   header#top nav a, header#top a.bg-cta { white-space: nowrap; }
   @media (min-width: 1024px) and (max-width: 1279px) {  header#top nav { gap: 18px; font-size: 14px; } .lang-btn span { display: none; } }
   
+  /* Munkáink menüpont: sűrűbb sor, hogy kiférjen */
+  @media (min-width: 1024px) { header#top nav.hidden { gap: 12px; } }
+  @media (min-width: 1280px) { header#top nav.hidden { gap: 14px; } }
+  @media (max-width: 1099px) { header#top nav.hidden .nav-gy { display: none; } }
   .legal-note { margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; background: #F1F5F9; font-size: 14px; color: #0F172A; }
   @media (min-width: 640px) and (max-width: 1439px) { .lang-btn span { display: none; } }
   @media (max-width: 639px) {
@@ -405,8 +409,9 @@
       <a href="#leistungen" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navServices">Szolgáltatások</a>
       <a href="#ablauf" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navProcess">Így dolgozom</a>
       <a href="#warum" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navWhy">Miért én?</a>
+      <a href="/hu/munkaink/" class="hover:text-cta transition-colors duration-200 cursor-pointer">Munkáink</a>
       <a href="#preise" class="nav-pr hover:text-cta transition-colors duration-200 cursor-pointer">Árak</a>
-      <a href="#faq" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navFaq">GYIK</a>
+      <a href="#faq" class="nav-gy hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navFaq">GYIK</a>
       <a href="#kontakt" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navContact">Kapcsolat</a>
     </nav>
     <div class="flex items-center gap-2">
@@ -427,6 +432,7 @@
       <a href="#leistungen" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navServices">Szolgáltatások</a>
       <a href="#ablauf" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navProcess">Így dolgozom</a>
       <a href="#warum" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navWhy">Miért én?</a>
+      <a href="/hu/munkaink/" class="py-2.5 cursor-pointer hover:text-cta">Munkáink</a>
       <a href="#preise" class="py-2.5 cursor-pointer hover:text-cta">Árak</a>
       <a href="#faq" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navFaq">GYIK</a>
       <a href="#kontakt" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navContact">Kapcsolat</a>
@@ -696,6 +702,7 @@
     <div>
       <p class="flex items-center gap-2 text-white"><span class="text-[16px] font-medium tracking-[0.32em]">TEKINGXTRA</span></p>
       <p class="mt-2" data-i18n="footerTag">Weboldalak és közösségi média kisvállalkozásoknak és egyesületeknek.</p>
+      <p class="mt-2"><a href="/hu/munkaink/" class="hover:text-white cursor-pointer transition-colors duration-200">Munkáink</a></p>
     </div>
     <div>
       <p class="text-white font-medium" data-i18n="footerLegal">Jogi információk</p>

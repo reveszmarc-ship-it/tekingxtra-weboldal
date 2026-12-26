@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<style>:root{color-scheme:only light}</style>
+<title>Munkáink: élő weboldalak kisvállalkozásoknak | TekingXtra</title>
+<meta name="description" content="Weboldalak, amiket eddig készítettem. Válassz egyet, és nézd végig gépen és telefonon.">
+<link rel="canonical" href="https://tekingxtra.com/hu/munkaink/">
+<meta property="og:url" content="https://tekingxtra.com/hu/munkaink/">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Munkáink: élő weboldalak kisvállalkozásoknak | TekingXtra">
+<meta property="og:description" content="Weboldalak, amiket eddig készítettem. Válassz egyet, és nézd végig gépen és telefonon.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tekingxtra.com/assets/tekingxtra-logo.png">
+<link rel="icon" type="image/png" href="/assets/tekingxtra-logo.png">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .burger { display: block; position: relative; width: 24px; height: 18px; }
+  .burger i { position: absolute; left: 0; width: 24px; height: 2px; border-radius: 2px; background: #0F172A;
+    transition: transform .45s cubic-bezier(.7,0,.2,1), opacity .25s ease, top .45s cubic-bezier(.7,0,.2,1), width .3s ease; }
+  .burger i:nth-child(1) { top: 0; } .burger i:nth-child(2) { top: 8px; width: 16px; } .burger i:nth-child(3) { top: 16px; }
+  #menuBtn:hover .burger i:nth-child(2) { width: 24px; }
+  #menuBtn.open .burger i:nth-child(1) { top: 8px; transform: rotate(45deg); }
+  #menuBtn.open .burger i:nth-child(2) { opacity: 0; transform: translateX(10px); }
+  #menuBtn.open .burger i:nth-child(3) { top: 8px; transform: rotate(-45deg); }
+  .mnav { position: absolute; left: 0; right: 0; top: 100%; height: calc(100dvh - var(--hh, 64px)); overflow-y: auto; background: #0F172A;
+    clip-path: circle(0px at calc(100% - 36px) -32px); visibility: hidden; transition: clip-path .7s cubic-bezier(.7,0,.2,1), visibility 0s linear .7s; }
+  .mnav.open { clip-path: circle(160% at calc(100% - 36px) -32px); visibility: visible; transition: clip-path .75s cubic-bezier(.7,0,.2,1), visibility 0s; }
+  .mnav-in { position: relative; z-index: 1; }
+  .mnav a { opacity: 0; transform: translateY(26px); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1), color .2s ease; }
+  .mnav a:not(.bg-cta) { color: #fff; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; padding: 10px 0; }
+  .mnav a:not(.bg-cta):active, .mnav a:not(.bg-cta):hover { color: #60A5FA; }
+  .mnav a.bg-cta { margin-top: 28px; font-size: 17px; padding: 16px 20px; border-radius: 9999px; background: #fff; color: #0F172A; }
+  .mnav.open a { opacity: 1; transform: none; }
+  .mnav.open a:nth-child(1) { transition-delay: .18s; } .mnav.open a:nth-child(2) { transition-delay: .24s; } .mnav.open a:nth-child(3) { transition-delay: .30s; }
+  .mnav.open a:nth-child(4) { transition-delay: .36s; } .mnav.open a:nth-child(5) { transition-delay: .42s; } .mnav.open a:nth-child(6) { transition-delay: .48s; }
+  .mnav.open a:nth-child(7) { transition-delay: .54s; } .mnav.open a:nth-child(8) { transition-delay: .60s; }
+  .mnav-mono { position: absolute; right: -40px; bottom: -40px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 300px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.2px rgba(147,197,253,.18); opacity: 0; transform: translateY(40px) rotate(-6deg); transition: opacity .8s ease .3s, transform 1.1s cubic-bezier(.2,.8,.2,1) .3s; pointer-events: none; }
+  .mnav.open .mnav-mono { opacity: 1; transform: none; animation: mdBreath 9s ease-in-out 1.4s infinite; }
+  .mnav-dia { position: absolute; left: 24px; bottom: 120px; width: 22px; height: 22px; border: 1.3px solid rgba(147,197,253,.5); transform: rotate(45deg); opacity: 0; transition: opacity .6s ease .5s; pointer-events: none; }
+  .mnav.open .mnav-dia { opacity: 1; animation: sdSpin 14s linear infinite; }
+  html.menu-open { overflow: hidden; }
+  html.menu-open #top { background: #fff; }
+  @media (prefers-reduced-motion: reduce) { .mnav, .mnav a, .burger i { transition: none !important; } .mnav.open .mnav-mono, .mnav.open .mnav-dia { animation: none; } }
+  
+
+  .footer-cat { transform-origin: 60% 95%; animation: fcat 6s ease-in-out infinite; }
+  @keyframes fcat { 0%,100% { transform: translateY(0) rotate(0); } 12% { transform: translateY(-6px) rotate(-6deg); } 18% { transform: translateY(-6px) rotate(5deg); } 24% { transform: translateY(-6px) rotate(-5deg); } 30% { transform: translateY(0) rotate(0); } 60% { transform: translateY(-10px) rotate(1deg); } }
+  @media (prefers-reduced-motion: reduce) { .footer-cat { animation: none; } }
+  
+
+  .lang-btn .fx-flag { transition: transform .25s cubic-bezier(.2,1.4,.4,1); }
+  .lang-btn:hover .fx-flag { transform: scale(1.12) rotate(-4deg); }
+  .lang-btn.bg-navy .fx-flag { box-shadow: 0 0 0 1.5px #fff; }
+  @media (max-width: 639px) { .lang-btn { padding: 5px 4px !important; } .lang-btn .fx-flag { width: 20px; height: 14px; } }
+  
+
+  header#top nav a, header#top a.bg-cta { white-space: nowrap; }
+  @media (min-width: 1024px) and (max-width: 1279px) {  header#top nav { gap: 18px; font-size: 14px; } .lang-btn span { display: none; } }
+  
+  /* Munkáink menüpont: sűrűbb sor, hogy kiférjen */
+  @media (min-width: 1024px) { header#top nav.hidden { gap: 12px; } }
+  @media (min-width: 1280px) { header#top nav.hidden { gap: 14px; } }
+  @media (max-width: 1099px) { header#top nav.hidden .nav-gy { display: none; } }
+
+  @media (min-width: 640px) and (max-width: 1439px) { .lang-btn span { display: none; } }
+  @media (max-width: 639px) {
+    .lang-wrap { position: relative; width: 38px; height: 34px; }
+    .lang-btn.bg-navy { order: -1; }
+    #langGroup { position: absolute; right: 0; top: 0; flex-direction: column; gap: 2px; background: #fff; z-index: 60; }
+    #langGroup .lang-btn { padding: 6px 7px !important; }
+    #langGroup .lang-btn:not(.bg-navy) { display: none; }
+    .lang-wrap.open #langGroup { box-shadow: 0 14px 30px -10px rgba(15,23,42,.35); }
+    .lang-wrap.open #langGroup .lang-btn { display: inline-flex; animation: langIn .25s cubic-bezier(.2,.8,.2,1) both; }
+    .lang-wrap.open #langGroup .lang-btn:nth-child(2) { animation-delay: .03s; } .lang-wrap.open #langGroup .lang-btn:nth-child(3) { animation-delay: .06s; }
+    .lang-wrap.open #langGroup .lang-btn:nth-child(4) { animation-delay: .09s; } .lang-wrap.open #langGroup .lang-btn:nth-child(5) { animation-delay: .12s; }
+  }
+  @keyframes langIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  @keyframes mdBreath { 0%,100% { scale: 1; rotate: -3deg; } 50% { scale: 1.07; rotate: 3deg; } }
+
+  @keyframes sdSpin { to { transform: rotate(360deg); } }
+
+  .nav-pr { display: none; } @media (min-width: 1200px) { .nav-pr { display: inline; } }
+  header#top nav.hidden a[aria-current] { color: #0369A1; font-weight: 600; }
+
+  body { font-family: 'Schibsted Grotesk', sans-serif; }
+  :focus-visible { outline: 2px solid #0369A1; outline-offset: 2px; border-radius: 6px; }
+  html, body { overflow-x: clip; }
+  html { scroll-padding-top: 80px; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+
+  .mk { max-width: 72rem; margin: 0 auto; padding: 36px 16px 72px; }
+  .mk h1 { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: #0F172A; text-wrap: balance; }
+  .mk-be { margin-top: 12px; font-size: 18px; line-height: 1.55; color: #334155; max-width: 60ch; }
+
+  .mk-szuro { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .mk-szuro button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; color: #334155; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+  @media (hover: hover) { .mk-szuro button:not([aria-pressed=true]):hover { border-color: #0369A1; color: #0369A1; } }
+  .mk-szuro button[aria-pressed=true] { background: #0F172A; border-color: #0F172A; color: #fff; }
+
+  .mk-ter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+  .mk-lista { list-style: none; margin: 0; padding: 0; }
+  .mk-lista a { display: block; padding: 11px 14px; border-radius: 12px; color: #0F172A; transition: background-color 150ms ease; }
+  @media (hover: hover) { .mk-lista a:not([aria-current]):hover { background: #E2E8F0; } }
+  .mk-lista a[aria-current] { background: #0F172A; color: #fff; }
+  .mk-lista b { display: block; font-size: 16px; line-height: 1.3; font-weight: 600; }
+  .mk-lista span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #475569; }
+  .mk-lista a[aria-current] span { color: #CBD5E1; }
+  .mk-lista i { font-style: normal; color: #B45309; font-weight: 600; }
+  .mk-lista a[aria-current] i { color: #FCD34D; }
+
+  .mk-nev { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; color: #0F172A; }
+  .mk-sor { display: grid; gap: 18px; }
+  .mk-mondat { margin-top: 8px; font-size: 17px; line-height: 1.55; color: #334155; max-width: 62ch; }
+  .mk-gomb { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: #0369A1; color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; transition: background-color 150ms ease, transform 120ms ease-out; }
+  .mk-gomb:hover { background: #075985; }
+  .mk-gomb:active { transform: scale(.97); }
+
+  /* 3D: a laptop fedele betöltéskor egyszer felnyílik, a billentyűzet valódi perspektívában fekszik */
+  .mk-gepek { position: relative; margin-top: 26px; display: grid; gap: 34px; justify-items: center; }
+  .lap { width: 100%; max-width: 680px; perspective: 1500px; perspective-origin: 50% 40%; }
+  .lap-fedel { position: relative; margin: 0 4%; padding: 2.1% 2.1% 2.4%; border-radius: 16px 16px 4px 4px; background: #0F172A; transform-origin: 50% 100%; }
+  .kesz .lap-fedel { animation: fedel 900ms cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fedel { from { transform: rotateX(-84deg); } to { transform: none; } }
+  .kijelzo { display: block; overflow-y: auto; overflow-x: hidden; background: #E2E8F0; scrollbar-width: thin; scrollbar-color: #94A3B8 transparent; }
+  .kijelzo:focus-visible { outline: 3px solid #38BDF8; outline-offset: 1px; border-radius: 4px; }
+  .kijelzo img { display: block; width: 100%; height: auto; transition: opacity 200ms ease-out; }
+  .kijelzo img.tolt { opacity: 0; }
+  .lap .kijelzo { aspect-ratio: 16 / 10; border-radius: 6px; }
+  .lap-alj { height: 46px; margin: 0 4%; perspective: 1500px; perspective-origin: 50% 0; }
+  .lap-lap { height: 150px; transform-origin: 50% 0; transform: rotateX(74deg); border-radius: 0 0 22px 22px; background: linear-gradient(#94A3B8, #CBD5E1 12%, #E2E8F0); display: grid; grid-template-rows: 1fr 44px; gap: 8px; padding: 12px 7% 10px; justify-items: center; }
+  .lap-bill { width: 100%; border-radius: 6px; background: repeating-linear-gradient(90deg, #1E293B 0 calc(100% / 14 - 3px), transparent 0 calc(100% / 14)), #94A3B8; -webkit-mask-image: repeating-linear-gradient(#000 0 17px, transparent 0 20px); mask-image: repeating-linear-gradient(#000 0 17px, transparent 0 20px); }
+  .lap-pad { width: 30%; border-radius: 6px; background: #CBD5E1; border: 1px solid #94A3B8; }
+  .tel { width: 236px; padding: 9px; border-radius: 34px; background: #0F172A; }
+  .tel .kijelzo { aspect-ratio: 9 / 18.5; border-radius: 26px; scrollbar-width: none; }
+  .tel .kijelzo::-webkit-scrollbar { display: none; }
+  .tel-gomb { display: none; position: absolute; left: 9px; right: 9px; bottom: 9px; min-height: 52px; border: 0; border-radius: 0 0 26px 26px; background: rgba(15,23,42,.88); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .mk-tipp { margin-top: 18px; font-size: 15px; color: #475569; }
+
+  .mk-veg { margin-top: 64px; padding: 36px 24px; border-radius: 20px; background: #0F172A; color: #fff; display: grid; gap: 20px; justify-items: start; }
+  .mk-veg h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+  .mk-veg p { margin-top: 8px; font-size: 17px; line-height: 1.55; color: #CBD5E1; max-width: 56ch; }
+  .mk-veg .mk-gomb { background: #fff; color: #0F172A; }
+  .mk-veg .mk-gomb:hover { background: #E0F2FE; }
+  .mk-veg .mk-gomb:focus-visible { outline-color: #fff; }
+
+  /* JavaScript nélkül egyszerű lista */
+  .mk-sima { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 28px; }
+  .mk-sima h2 { font-size: 22px; font-weight: 700; color: #0F172A; }
+  .mk-sima a { display: inline-block; padding: 10px 0; color: #0369A1; text-decoration: underline; text-underline-offset: 3px; }
+  .js .mk-sima, html:not(.js) .mk-app { display: none; }
+
+  @media (max-width: 899px) {
+    .mk-lista { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 10px; scroll-padding: 0 16px; scrollbar-width: none; }
+    .mk-lista::-webkit-scrollbar { display: none; }
+    .mk-lista li { flex: 0 0 auto; }
+    .mk-lista a { min-height: 60px; border: 1px solid #CBD5E1; background: #fff; }
+    .mk-lista a[aria-current] { border-color: #0F172A; background: #0F172A; }
+    .mk-szuro { flex-wrap: nowrap; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding: 2px 16px; scrollbar-width: none; }
+    .mk-szuro::-webkit-scrollbar { display: none; }
+    .mk-szuro button { flex: 0 0 auto; }
+    .mk-ter { margin-top: 14px; }
+    .mk-gomb { width: 100%; }
+    .tel { order: -1; position: relative; }
+    #nezo { scroll-margin-top: 84px; }
+    .lap .kijelzo { overflow: hidden; }
+    .erint .tel .kijelzo:not(.aktiv) { overflow: hidden; }
+    .erint .tel-gomb { display: block; }
+    .erint .aktiv + .tel-gomb { display: none; }
+  }
+  @media (min-width: 900px) {
+    .mk-ter { grid-template-columns: 268px minmax(0, 1fr); gap: 40px; align-items: start; }
+    .mk-ter.egy { grid-template-columns: minmax(0, 1fr); }
+    .mk-lista li + li { margin-top: 2px; }
+    #nezo { position: sticky; top: 84px; scroll-margin-top: 84px; }
+    #listaNav { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
+    .mk-sor { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; }
+    .mk-gepek { display: block; padding-right: 70px; }
+    .lap { margin-left: -4%; max-width: 730px; }
+    .mk-ter.egy .mk-gepek { width: 820px; margin-inline: auto; }
+    .tel { position: absolute; right: 0; bottom: 0; width: 190px; padding: 7px; border-radius: 28px; box-shadow: 0 0 0 4px #F8FAFC; }
+    .tel .kijelzo { border-radius: 21px; }
+    .mk-veg { grid-template-columns: 1fr auto; align-items: center; padding: 40px 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body class="bg-paper text-ink antialiased">
+<header id="top" class="sticky top-0 z-40 bg-white border-b border-transparent">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <a href="/hu/" class="flex items-center gap-2.5 cursor-pointer group" aria-label="TekingXtra – Kezdőlap">
+      <span class="transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"><svg class="w-11 h-8 shrink-0" viewBox="0 0 64 44" aria-hidden="true">
+          <text x="15" y="36" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="40" fill="#0B1F45">T</text>
+          <line x1="32" y1="4" x2="32" y2="40" stroke="#2563EB" stroke-width="1.4"/>
+          <path d="M32 1.5l1.6 1.6L32 4.7l-1.6-1.6z M32 39.3l1.6 1.6L32 42.5l-1.6-1.6z" fill="#2563EB"/>
+          <text x="49" y="36" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="40" fill="#2563EB">X</text>
+        </svg></span>
+      <span class="leading-none">
+        <span class="block text-[15px] font-medium text-[#0B1F45] tracking-[0.32em]">TEKINGXTRA</span>
+        <span class="block mt-1 text-[10px] font-medium text-[#2563EB] tracking-[0.42em]">WEB · SOCIAL</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 text-[15px] text-slate2" aria-label="Főmenü">
+      <a href="/hu/#leistungen" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navServices">Szolgáltatások</a>
+      <a href="/hu/#ablauf" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navProcess">Így dolgozom</a>
+      <a href="/hu/#warum" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navWhy">Miért én?</a>
+      <a href="/hu/munkaink/" aria-current="page" class="hover:text-cta transition-colors duration-200 cursor-pointer">Munkáink</a>
+      <a href="/hu/#preise" class="nav-pr hover:text-cta transition-colors duration-200 cursor-pointer">Árak</a>
+      <a href="/hu/#faq" class="nav-gy hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navFaq">GYIK</a>
+      <a href="/hu/#kontakt" class="hover:text-cta transition-colors duration-200 cursor-pointer" data-i18n="navContact">Kapcsolat</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="lang-wrap"><div id="langGroup" class="flex rounded-lg border border-line p-0.5 text-[13px] font-medium" role="group" aria-label="Sprache / Nyelv / Language / Idioma / Jezik">
+        <a href="/" hreflang="de" lang="de" data-lang="de" aria-label="Deutsch" title="Deutsch" class="lang-btn text-slate2 hover:bg-slate-100 inline-flex items-center gap-1.5 px-2 py-1 rounded-md cursor-pointer transition-colors duration-200"><svg class="fx-flag w-5 h-[14px] shrink-0 rounded-[3px] ring-1 ring-black/10" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect width="5" height="2" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg><span class="max-sm:hidden">DE</span></a>
+        <a href="/hu/" hreflang="hu" lang="hu" data-lang="hu" aria-label="Magyar" title="Magyar" class="lang-btn bg-navy text-white inline-flex items-center gap-1.5 px-2 py-1 rounded-md cursor-pointer transition-colors duration-200"><svg class="fx-flag w-5 h-[14px] shrink-0 rounded-[3px] ring-1 ring-black/10" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 6 3"><rect width="6" height="3" fill="#477050"/><rect width="6" height="2" fill="#FFFFFF"/><rect width="6" height="1" fill="#CE2939"/></svg><span class="max-sm:hidden">HU</span></a>
+        <a href="/en/" hreflang="en" lang="en" data-lang="en" aria-label="English" title="English" class="lang-btn text-slate2 hover:bg-slate-100 inline-flex items-center gap-1.5 px-2 py-1 rounded-md cursor-pointer transition-colors duration-200"><svg class="fx-flag w-5 h-[14px] shrink-0 rounded-[3px] ring-1 ring-black/10" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 60 30"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="max-sm:hidden">EN</span></a>
+      </div></div>
+      <a href="/elonezet/?lang=hu" class="hidden md:inline-flex items-center gap-2 bg-cta hover:bg-cta-dark text-white text-[15px] font-medium px-4 py-2 rounded-lg transition-colors duration-200 cursor-pointer" data-i18n="ctaDemo">Ingyenes weboldalt kérek</a>
+      <button id="menuBtn" type="button" class="lg:hidden relative z-50 p-2 rounded-lg hover:bg-slate-100 cursor-pointer transition-colors duration-200" aria-expanded="false" aria-controls="mobileNav" aria-label="Menü">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="mnav lg:hidden" aria-label="Mobilmenü">
+    <span class="mnav-mono" aria-hidden="true">X</span><span class="mnav-dia" aria-hidden="true"></span>
+    <div class="mnav-in max-w-6xl mx-auto px-6 pt-8 pb-10 flex flex-col">
+      <a href="/hu/#leistungen" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navServices">Szolgáltatások</a>
+      <a href="/hu/#ablauf" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navProcess">Így dolgozom</a>
+      <a href="/hu/#warum" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navWhy">Miért én?</a>
+      <a href="/hu/munkaink/" aria-current="page" class="py-2.5 cursor-pointer hover:text-cta">Munkáink</a>
+      <a href="/hu/#preise" class="py-2.5 cursor-pointer hover:text-cta">Árak</a>
+      <a href="/hu/#faq" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navFaq">GYIK</a>
+      <a href="/hu/#kontakt" class="py-2.5 cursor-pointer hover:text-cta" data-i18n="navContact">Kapcsolat</a>
+      <a href="/elonezet/?lang=hu" class="mt-2 mb-1 text-center bg-cta hover:bg-cta-dark text-white font-medium px-4 py-3 rounded-lg cursor-pointer" data-i18n="ctaDemo">Ingyenes weboldalt kérek</a>
+    </div>
+  </nav>
+</header>
+<main class="mk">
+  <h1>Weboldalak, amiket eddig készítettem</h1>
+  <p class="mk-be">Válassz egy vállalkozást, és nézd végig az oldalát gépen és telefonon.</p>
+
+  <div class="mk-app">
+    <div class="mk-szuro" id="szuro" role="group" aria-label="Szűrés szakma szerint" hidden></div>
+    <div class="mk-ter" id="ter">
+      <nav aria-label="Vállalkozások" id="listaNav"><ul class="mk-lista" id="lista"></ul></nav>
+      <section aria-labelledby="nev" id="nezo">
+        <div class="mk-sor">
+          <div aria-live="polite">
+            <h2 class="mk-nev" id="nev"></h2>
+            <p class="mk-mondat" id="mondat"></p>
+          </div>
+          <a class="mk-gomb" id="megnyit" target="_blank" rel="noopener">Megnyitom az oldalt</a>
+        </div>
+        <div class="mk-gepek" id="gepek">
+          <div class="lap">
+            <div class="lap-fedel"><div class="kijelzo" id="gep" tabindex="0" role="region"></div></div>
+            <div class="lap-alj" aria-hidden="true"><div class="lap-lap"><div class="lap-bill"></div><div class="lap-pad"></div></div></div>
+          </div>
+          <div class="tel"><div class="kijelzo" id="telefon" tabindex="0" role="region"></div><button type="button" class="tel-gomb" id="telGomb">Végiggörgetem</button></div>
+        </div>
+        <p class="mk-tipp" id="tipp">A képernyőkön belül görgetni is tudsz.</p>
+        <div id="videok" hidden></div>
+      </section>
+    </div>
+  </div>
+
+  <ul class="mk-sima">
+    <li id="csillagszemu-juhasz"><h2>Csillagszemű Juhász Produktum</h2><p class="mk-mondat">Magyar koncerteket, kabarékat és bulikat szervez négy országban; az oldalán ország szerint szűrhető eseménynaptárat készítettem, jegyvásárlás gombokkal.</p><a href="https://csillagszemujuhasz.eu/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="vital-relax"><h2>Vital Relax</h2><p class="mk-mondat">Masszázst és presszoterápiát kínál Niederbippben; német nyelvű oldalt készítettem árlistával, útvonallal és WhatsAppos időpontkéréssel.</p><a href="https://vitalrelax.ch/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="diana-schneiderin"><h2>Diana Schneiderin</h2><p class="mk-mondat">Ruhákat igazít, javít és varr méretre Kaltbrunnban; német nyelvű oldalt készítettem árlistával és egy húzható előtte–utána képpel.</p><a href="https://dianaschneiderin.ch/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="harakaly-fuvar"><h2>Harakály Fuvar</h2><p class="mk-mondat">Költöztetést, sittszállítást, fuvart és fűnyírást vállal Budapesten és országosan; magyar nyelvű oldalt készítettem munka közbeni fotókkal és ajánlatkérő űrlappal.</p><a href="https://harakalyfuvar.hu/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="kt-nova"><h2>K.T-NOVA Építő Kft.</h2><p class="mk-mondat">Fúrt cölöpös alapozást és családi házak építését vállalja az egész országban; magyar nyelvű oldalt készítettem, amely lépésenként, a cég saját fotóival mutatja az alapozást.</p><a href="https://ktnova.hu/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="szilagyi-trockenbau"><h2>Szilágyi Trockenbau</h2><p class="mk-mondat">Gipszkarton falakat, álmennyezeteket és tetőtereket épít Gontenschwilben; német nyelvű oldalt készítettem nagyítható építkezési fotókkal.</p><a href="https://szilagyi-trockenbau.ch/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="ps-handyreparatur"><h2>PS-Handyreparatur Sagi</h2><p class="mk-mondat">Telefonokat és tableteket javít Oberengstringenben, Zürich mellett; német nyelvű oldalt készítettem, ahol a hiba kiválasztásából kész WhatsApp-üzenet lesz.</p><a href="https://ps-handyreparatur.ch/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="roxy-in-london"><h2>Roxy in London</h2><p class="mk-mondat">Magyar nyelvű londoni sétákat vezet, és online angol beszélgetőklubot tart; magyar nyelvű oldalt készítettem a kettőnek, a séták árával és fotóival.</p><a href="https://roxinlondon.co.uk/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="nagy-personal"><h2>Ervin Nagy – Personalvermittlung</h2><p class="mk-mondat">Szállodáknak és éttermeknek közvetít munkaerőt Tirolban; német nyelvű oldalt készítettem, amely hat lépésben mutatja be az együttműködést.</p><a href="https://nagy-personal.at/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="tamas-soros"><h2>Tamás Sörös</h2><p class="mk-mondat">Nyomtatványokkal, hivatalos ügyekkel és tolmácsolással segít Pergben; kétnyelvű, német és magyar oldalt készítettem üzenetküldő űrlappal.</p><a href="https://tamassoros.at/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="plus-city-barbershop"><h2>Plus City Barbershop</h2><p class="mk-mondat">Hajat vág, szakállt igazít és borotvál a paschingi PlusCity bevásárlóközpontban; német nyelvű oldalt készítettem árlistával, a csapat bemutatásával és online foglalás gombbal.</p><a href="https://pluscitybarbershop.at/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="dora-professional"><h2>Dora Professional</h2><p class="mk-mondat">Műkörmöt, manikűrt és kozmetikai lábápolást kínál Ostermundigenben; német nyelvű oldalt készítettem fülekre bontott árlistával és lapozható képgalériával.</p><a href="https://doraprofessional.ch/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="perfect-fit"><h2>Perfect Fit</h2><p class="mk-mondat">Ruhákat igazít és függönyöket varr méretre Sutton Coldfieldben; angol nyelvű oldalt készítettem árlistával és WhatsAppra küldhető időpontkéréssel.</p><a href="https://mariaalterations.co.uk/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="physio-vision-different"><h2>Physio Vision Different</h2><p class="mk-mondat">Fizioterápiás rendelő Genfben, amely főleg hátproblémákkal foglalkozik; francia nyelvű oldalt készítettem a kezelések leírásával, cikkekkel és időpontkérő űrlappal.</p><a href="https://pvd-physio.ch/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+    <li id="mse"><h2>Magyarok Svájci Egyesülete</h2><p class="mk-mondat">Programokat szervez a Svájcban élő magyaroknak; kétnyelvű, magyar és német oldalt készítettem az eseményekkel, képgalériával és a belépés lépéseivel.</p><a href="https://mse-huch.ch/" target="_blank" rel="noopener">Megnyitom az oldalt</a></li>
+  </ul>
+
+  <section class="mk-veg">
+    <div>
+      <h2>Neked is készítsek egyet?</h2>
+      <p>Írd meg az űrlapon, mivel foglalkozik a vállalkozásod. A terv ingyenes, előbb megnézed, és csak utána döntesz.</p>
+    </div>
+    <a class="mk-gomb" href="/elonezet/?lang=hu">Ilyet szeretnék</a>
+  </section>
+</main>
+<footer class="relative z-[2] bg-navy text-slate-300">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8 text-[14px]">
+    <div>
+      <p class="flex items-center gap-2 text-white"><span class="text-[16px] font-medium tracking-[0.32em]">TEKINGXTRA</span></p>
+      <p class="mt-2" data-i18n="footerTag">Weboldalak és közösségi média kisvállalkozásoknak és egyesületeknek.</p>
+      <p class="mt-2"><a href="/hu/munkaink/" class="hover:text-white cursor-pointer transition-colors duration-200">Munkáink</a></p>
+    </div>
+    <div>
+      <p class="text-white font-medium" data-i18n="footerLegal">Jogi információk</p>
+      <ul class="mt-2 space-y-1.5">
+        <li><a href="/hu/#impressum" class="hover:text-white cursor-pointer transition-colors duration-200" data-i18n="impressum">Impresszum</a></li>
+        <li><a href="/hu/#privacy" class="hover:text-white cursor-pointer transition-colors duration-200" data-i18n="privacy">Adatvédelem</a></li>
+        <li><a href="/hu/#terms" class="hover:text-white cursor-pointer transition-colors duration-200" data-i18n="terms">ÁSZF</a></li>
+      </ul>
+    </div>
+    <div class="relative flex justify-center md:justify-end items-end min-h-[120px] md:min-h-[150px]" aria-hidden="true">
+      <img src="/assets/szurke-integet.webp" alt="" class="footer-cat w-24 md:w-32" style="filter: drop-shadow(0 14px 18px rgba(0,0,0,.45))">
+    </div>
+  </div>
+  <div class="border-t border-white/10"><p class="max-w-6xl mx-auto px-4 py-5 text-[13px] text-slate-400">© <span id="year"></span> TekingXtra · Révész Márton e.v. (egyéni vállalkozó) · Adószám: 92455216-1-33</p></div>
+</footer>
+<script type="application/json" id="adat">[{"slug": "csillagszemu-juhasz", "nev": "Csillagszemű Juhász Produktum", "szakma": "Rendezvényszervező", "orszag": "négy országban", "kategoria": "Közösség és program", "url": "https://csillagszemujuhasz.eu/", "mondat": "Magyar koncerteket, kabarékat és bulikat szervez négy országban; az oldalán ország szerint szűrhető eseménynaptárat készítettem, jegyvásárlás gombokkal.", "gep": ["/assets/munkaink/csillagszemu-juhasz-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/csillagszemu-juhasz-telefon.webp", 520, 6933]}, {"slug": "vital-relax", "nev": "Vital Relax", "szakma": "Masszázs", "orszag": "Svájc", "kategoria": "Szépség és egészség", "url": "https://vitalrelax.ch/", "mondat": "Masszázst és presszoterápiát kínál Niederbippben; német nyelvű oldalt készítettem árlistával, útvonallal és WhatsAppos időpontkéréssel.", "gep": ["/assets/munkaink/vital-relax-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/vital-relax-telefon.webp", 520, 6933]}, {"slug": "diana-schneiderin", "nev": "Diana Schneiderin", "szakma": "Varrónő", "orszag": "Svájc", "kategoria": "Szolgáltatás", "url": "https://dianaschneiderin.ch/", "mondat": "Ruhákat igazít, javít és varr méretre Kaltbrunnban; német nyelvű oldalt készítettem árlistával és egy húzható előtte–utána képpel.", "gep": ["/assets/munkaink/diana-schneiderin-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/diana-schneiderin-telefon.webp", 520, 6933]}, {"slug": "harakaly-fuvar", "nev": "Harakály Fuvar", "szakma": "Fuvar és költöztetés", "orszag": "Magyarország", "kategoria": "Szolgáltatás", "url": "https://harakalyfuvar.hu/", "mondat": "Költöztetést, sittszállítást, fuvart és fűnyírást vállal Budapesten és országosan; magyar nyelvű oldalt készítettem munka közbeni fotókkal és ajánlatkérő űrlappal.", "gep": ["/assets/munkaink/harakaly-fuvar-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/harakaly-fuvar-telefon.webp", 520, 6933]}, {"slug": "kt-nova", "nev": "K.T-NOVA Építő Kft.", "szakma": "Alapozás, családi házak", "orszag": "Magyarország", "kategoria": "Építőipar", "url": "https://ktnova.hu/", "mondat": "Fúrt cölöpös alapozást és családi házak építését vállalja az egész országban; magyar nyelvű oldalt készítettem, amely lépésenként, a cég saját fotóival mutatja az alapozást.", "gep": ["/assets/munkaink/kt-nova-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/kt-nova-telefon.webp", 520, 6933]}, {"slug": "szilagyi-trockenbau", "nev": "Szilágyi Trockenbau", "szakma": "Gipszkartonozás", "orszag": "Svájc", "kategoria": "Építőipar", "url": "https://szilagyi-trockenbau.ch/", "mondat": "Gipszkarton falakat, álmennyezeteket és tetőtereket épít Gontenschwilben; német nyelvű oldalt készítettem nagyítható építkezési fotókkal.", "gep": ["/assets/munkaink/szilagyi-trockenbau-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/szilagyi-trockenbau-telefon.webp", 520, 6933]}, {"slug": "ps-handyreparatur", "nev": "PS-Handyreparatur Sagi", "szakma": "Telefonjavítás", "orszag": "Svájc", "kategoria": "Szolgáltatás", "url": "https://ps-handyreparatur.ch/", "mondat": "Telefonokat és tableteket javít Oberengstringenben, Zürich mellett; német nyelvű oldalt készítettem, ahol a hiba kiválasztásából kész WhatsApp-üzenet lesz.", "gep": ["/assets/munkaink/ps-handyreparatur-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/ps-handyreparatur-telefon.webp", 520, 6933]}, {"slug": "roxy-in-london", "nev": "Roxy in London", "szakma": "Idegenvezetés", "orszag": "Egyesült Királyság", "kategoria": "Közösség és program", "url": "https://roxinlondon.co.uk/", "mondat": "Magyar nyelvű londoni sétákat vezet, és online angol beszélgetőklubot tart; magyar nyelvű oldalt készítettem a kettőnek, a séták árával és fotóival.", "gep": ["/assets/munkaink/roxy-in-london-gep.webp", 1280, 4236], "telefon": ["/assets/munkaink/roxy-in-london-telefon.webp", 520, 6933]}, {"slug": "nagy-personal", "nev": "Ervin Nagy – Personalvermittlung", "szakma": "Munkaerő-közvetítés", "orszag": "Ausztria", "kategoria": "Szolgáltatás", "url": "https://nagy-personal.at/", "mondat": "Szállodáknak és éttermeknek közvetít munkaerőt Tirolban; német nyelvű oldalt készítettem, amely hat lépésben mutatja be az együttműködést.", "gep": ["/assets/munkaink/nagy-personal-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/nagy-personal-telefon.webp", 520, 6933]}, {"slug": "tamas-soros", "nev": "Tamás Sörös", "szakma": "Ügyintézés és tolmácsolás", "orszag": "Ausztria", "kategoria": "Szolgáltatás", "url": "https://tamassoros.at/", "mondat": "Nyomtatványokkal, hivatalos ügyekkel és tolmácsolással segít Pergben; kétnyelvű, német és magyar oldalt készítettem üzenetküldő űrlappal.", "gep": ["/assets/munkaink/tamas-soros-gep.webp", 1280, 3609], "telefon": ["/assets/munkaink/tamas-soros-telefon.webp", 520, 6933]}, {"slug": "plus-city-barbershop", "nev": "Plus City Barbershop", "szakma": "Borbély", "orszag": "Ausztria", "kategoria": "Szépség és egészség", "url": "https://pluscitybarbershop.at/", "mondat": "Hajat vág, szakállt igazít és borotvál a paschingi PlusCity bevásárlóközpontban; német nyelvű oldalt készítettem árlistával, a csapat bemutatásával és online foglalás gombbal.", "gep": ["/assets/munkaink/plus-city-barbershop-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/plus-city-barbershop-telefon.webp", 520, 6933]}, {"slug": "dora-professional", "nev": "Dora Professional", "szakma": "Köröm- és lábápolás", "orszag": "Svájc", "kategoria": "Szépség és egészség", "url": "https://doraprofessional.ch/", "mondat": "Műkörmöt, manikűrt és kozmetikai lábápolást kínál Ostermundigenben; német nyelvű oldalt készítettem fülekre bontott árlistával és lapozható képgalériával.", "gep": ["/assets/munkaink/dora-professional-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/dora-professional-telefon.webp", 520, 6933]}, {"slug": "perfect-fit", "nev": "Perfect Fit", "szakma": "Ruhajavítás", "orszag": "Egyesült Királyság", "kategoria": "Szolgáltatás", "url": "https://mariaalterations.co.uk/", "mondat": "Ruhákat igazít és függönyöket varr méretre Sutton Coldfieldben; angol nyelvű oldalt készítettem árlistával és WhatsAppra küldhető időpontkéréssel.", "gep": ["/assets/munkaink/perfect-fit-gep.webp", 1280, 4267], "telefon": ["/assets/munkaink/perfect-fit-telefon.webp", 520, 6933]}, {"slug": "physio-vision-different", "nev": "Physio Vision Different", "szakma": "Fizioterápia", "orszag": "Svájc", "kategoria": "Szépség és egészség", "url": "https://pvd-physio.ch/", "mondat": "Fizioterápiás rendelő Genfben, amely főleg hátproblémákkal foglalkozik; francia nyelvű oldalt készítettem a kezelések leírásával, cikkekkel és időpontkérő űrlappal.", "gep": ["/assets/munkaink/physio-vision-different-gep.webp", 1280, 3093], "telefon": ["/assets/munkaink/physio-vision-different-telefon.webp", 520, 6253]}, {"slug": "mse", "nev": "Magyarok Svájci Egyesülete", "szakma": "Egyesület", "orszag": "Svájc", "kategoria": "Közösség és program", "url": "https://mse-huch.ch/", "mondat": "Programokat szervez a Svájcban élő magyaroknak; kétnyelvű, magyar és német oldalt készítettem az eseményekkel, képgalériával és a belépés lépéseivel.", "gep": ["/assets/munkaink/mse-gep.webp", 1280, 3236], "telefon": ["/assets/munkaink/mse-telefon.webp", 520, 6933]}]</script>
+<script>
+(() => {
+  const M = JSON.parse(document.getElementById('adat').textContent);
+  const $ = (id) => document.getElementById(id);
+  if (!M.length) { document.querySelector('.mk-app').hidden = true; }
+  const katok = [...new Set(M.map(m => m.kategoria))];
+  let kat = null, most = null;
+
+  if (M.length < 2) { $('listaNav').hidden = true; $('ter').classList.add('egy'); }
+  if (katok.length > 1) {
+    $('szuro').hidden = false;
+    [null, ...katok].forEach(k => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = k || 'Mind'; b.setAttribute('aria-pressed', k === kat);
+      b.addEventListener('click', () => {
+        kat = k;
+        [...$('szuro').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+        rajzol();
+        if (kat && most.kategoria !== kat) valaszt(M.find(m => m.kategoria === kat), true);
+      });
+      $('szuro').append(b);
+    });
+  }
+
+  function rajzol() {
+    $('lista').replaceChildren(...M.filter(m => !kat || m.kategoria === kat).map(m => {
+      const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
+      a.href = '#' + m.slug; a.dataset.slug = m.slug;
+      b.textContent = m.nev; s.textContent = m.szakma + ', ' + m.orszag;
+      if (m.kerdes) { const i = document.createElement('i'); i.textContent = ' (kérdés)'; s.append(i); }
+      a.append(b, s); li.append(a); return li;
+    }));
+    jelol();
+  }
+  function jelol() {
+    $('lista').querySelectorAll('a').forEach(a => {
+      if (most && a.dataset.slug === most.slug) {
+        a.setAttribute('aria-current', 'true');
+        const l = $('lista'); if (l.scrollWidth > l.clientWidth) l.scrollLeft = a.offsetLeft - l.offsetLeft - 16;
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  function kep(hol, src, w, h, leiras) {
+    const img = new Image(w, h), regi = hol.firstElementChild;
+    img.alt = leiras; img.src = src;
+    if (regi) regi.classList.add('tolt');
+    hol.dataset.kep = src.slice(-60);
+    hol.setAttribute('aria-label', leiras + ', görgethető');
+    // Csak akkor cserél, amikor az új kép már kirajzolható, így nem villan üresen.
+    img.decode().catch(() => {}).then(() => {
+      if (hol.dataset.kep !== src.slice(-60)) return;
+      hol.scrollTop = 0; hol.replaceChildren(img);
+    });
+  }
+  function valaszt(m, link) {
+    if (!m || m === most) return;
+    most = m;
+    $('nev').textContent = m.nev; $('mondat').textContent = m.mondat; $('megnyit').href = m.url;
+    kep($('gep'), m.gep[0], m.gep[1], m.gep[2], m.nev + ' weboldala gépen');
+    kep($('telefon'), m.telefon[0], m.telefon[1], m.telefon[2], m.nev + ' weboldala telefonon');
+    // Videó csak akkor van, ha a munkak.json-ban szerepel; csak kattintásra töltődik.
+    $('videok').hidden = !(m.videok && m.videok.length);
+    $('videok').replaceChildren(...(m.videok || []).map(v => {
+      const e = document.createElement('video');
+      e.controls = true; e.preload = 'none'; e.playsInline = true; e.src = v.src; if (v.poster) e.poster = v.poster;
+      e.setAttribute('aria-label', v.cim); e.style.cssText = 'max-width:100%;max-height:560px;margin-top:24px;border-radius:12px';
+      return e;
+    }));
+    jelol();
+    if (link) try { history.replaceState(null, '', '#' + m.slug); } catch (x) {}
+  }
+  function cimbol(gorget) {
+    const m = M.find(x => x.slug === decodeURIComponent(location.hash.slice(1)));
+    if (m && kat && m.kategoria !== kat) { kat = null; [...$('szuro').children].forEach((x, i) => x.setAttribute('aria-pressed', i === 0)); rajzol(); }
+    valaszt(m || most || M[0]);
+    if (m && gorget) $('ter').scrollIntoView({ block: 'start' });
+  }
+  rajzol();
+  cimbol(true);
+  $('gepek').classList.add('kesz');
+  // Kattintásra nem ugrik el az oldal: a kiválasztott cég helyben cserélődik.
+  $('lista').addEventListener('click', (e) => {
+    const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    valaszt(M.find(m => m.slug === a.dataset.slug));
+    try { if (location.hash !== a.hash) history.pushState(null, '', a.hash); } catch (x) {}
+    // Ha a név a fejléc mögé csúszott, visszahozza.
+    if ($('nezo').getBoundingClientRect().top < 70) $('nezo').scrollIntoView({ block: 'start' });
+  });
+  if (matchMedia('(max-width: 899px) and (pointer: coarse)').matches) {
+    const t = $('telefon'), le = () => t.classList.remove('aktiv');
+    $('gepek').classList.add('erint'); $('tipp').hidden = true; $('gep').tabIndex = -1;
+    $('telGomb').addEventListener('click', () => { t.classList.add('aktiv'); t.scrollBy({ top: 160, behavior: 'smooth' }); });
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.tel')) le(); });
+    new IntersectionObserver(([x]) => { if (!x.isIntersecting) le(); }).observe(t);
+    $('lista').addEventListener('click', le); $('szuro').addEventListener('click', le);
+  }
+  addEventListener('popstate', () => cimbol(false));
+  addEventListener('hashchange', () => cimbol(true));
+
+  // Fejléc: mobilmenü és nyelvválasztó, ugyanúgy, mint a főoldalon
+  const menuBtn = $('menuBtn'), mobileNav = $('mobileNav');
+  const setMenu = (open) => {
+    document.documentElement.style.setProperty('--hh', $('top').getBoundingClientRect().height + 'px');
+    mobileNav.classList.toggle('open', open); menuBtn.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mobileNav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  addEventListener('resize', () => { if (innerWidth >= 1024 && mobileNav.classList.contains('open')) setMenu(false); });
+  const wrap = document.querySelector('.lang-wrap');
+  wrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.lang-btn'); if (!b) return;
+    if (matchMedia('(max-width: 639px)').matches && !wrap.classList.contains('open') && b.classList.contains('bg-navy')) { e.preventDefault(); wrap.classList.add('open'); return; }
+    try { localStorage.setItem('rm-lang', b.dataset.lang); } catch (x) {}
+    wrap.classList.remove('open');
+  });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) wrap.classList.remove('open'); });
+  $('year').textContent = new Date().getFullYear();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68dadffcb2584e31b6f7c4dd2b57a711"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
