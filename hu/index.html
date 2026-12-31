@@ -113,8 +113,8 @@
   .m-cta { transition: transform .18s cubic-bezier(.2,.8,.2,1); }
   .m-cta-arrow { animation: nudge 1.8s cubic-bezier(.2,.8,.2,1) infinite; }
   @keyframes nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(5px); } }
-  /* Nyitó gomb telefonon: a hosszabb felirat két sorba törhet, a rajz mellette marad */
-  .m-cta { min-width: 0; text-align: left; line-height: 1.2; } .m-cta > span { text-wrap: balance; } .m-cta > svg { flex: none; }
+  /* Nyitó gomb telefonon: a hosszabb felirat két sorba törhet, a rajz mellette marad (egy sorban a gomb magassága a régi) */
+  .m-cta { min-width: 0; text-align: left; } .m-cta > span { line-height: 1.2; padding: .15em 0; text-wrap: balance; } .m-cta > svg { flex: none; }
   .m-hero-cat { animation: catIn .9s cubic-bezier(.2,1.4,.4,1) .5s both, floaty 4s ease-in-out 1.4s infinite; }
   @keyframes catIn { from { opacity: 0; transform: translateY(40px) rotate(-12deg) scale(.6); } to { opacity: 1; transform: none; } }
   @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
