@@ -77,18 +77,18 @@
 <main>
   <section>
     <h1 data-t="h1">Ingyen elkészítem a weboldaladat</h1>
-    <p class="lead" data-t="lead">Néhány nap alatt elkészítem a weboldaladat – ingyen, kötelezettség nélkül. Előbb megnézed, aztán döntesz.</p>
+    <p class="lead" data-t="lead">Elkészítem a weboldaladat – ingyen, kötelezettség nélkül. Előbb megnézed, aztán döntesz.</p>
     <ul class="steps">
       <li><b>1</b><span data-t="s1">Kitöltöd a rövid űrlapot (1 perc).</span></li>
-      <li><b>2</b><span data-t="s2">Néhány napon belül e-mailben küldöm a kész oldal linkjét.</span></li>
+      <li><b>2</b><span data-t="s2">Hamarosan írok e-mailben, és küldöm a kész oldal linkjét.</span></li>
       <li><b>3</b><span data-t="s3">Ha tetszik, élesítjük. Ha nem, nincs vele dolgod.</span></li>
     </ul>
-    <p class="price" data-t="price">Az elkészítés ingyenes. Ha élesben kéred, a havi csomag 20 000 Ft-tól indul (tárhely, karbantartás, kisebb módosítások). Nincs hűségidő, egy e-maillel lemondható, és lemondáskor megkapod az oldal fájljait.</p>
+    <p class="price" data-t="price">Az elkészítés ingyenes, és az oldal ingyen kikerül a netre a TekingXtra címe alatt. Pénzbe csak az kerül, amit külön kérsz: Weboldal csomag 20 000 Ft/hó, Weboldal és marketing csomag 60 000 Ft/hó. Hűségidő nincs.</p>
   </section>
 
   <section>
-    <form id="f" action="https://formsubmit.co/reveszmarc@gmail.com" method="POST">
-      <input type="hidden" name="_cc" value="marton@tekingxtraweb.com">
+    <form id="f" action="https://formsubmit.co/marton@tekingxtraweb.com" method="POST">
+      <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_subject" id="subj" value="Új előnézet-kérés – tekingxtra.com">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" id="next" value="https://tekingxtra.com/elonezet/?koszonjuk=1">
@@ -104,17 +104,22 @@
       <label for="email" data-t="lMail">E-mail-cím (ide küldöm a weboldalad linkjét)</label>
       <input id="email" name="email" type="email" required maxlength="160" data-ph="phMail" placeholder="nev@pelda.hu">
 
+      <label for="bejegyzett" data-t="lReg">Van bejegyzett vállalkozásod (egyéni vállalkozó vagy cég)?</label>
+      <select id="bejegyzett" name="bejegyzett_vallalkozas" required>
+        <option value="" data-t="oReg0">Válassz…</option>
+        <option value="igen" data-t="oReg1">igen</option>
+        <option value="most_valtom_ki" data-t="oReg2">most váltom ki</option>
+        <option value="nincs" data-t="oReg3">nincs</option>
+      </select>
+
       <label for="oldal"><span data-t="lSite">Meglévő weboldal vagy Facebook/Instagram</span> <span class="opt" data-t="opt">(nem kötelező)</span></label>
       <input id="oldal" name="meglevo_oldal" maxlength="300" placeholder="https://">
 
-      <label for="telefon"><span data-t="lPhone">Telefon / WhatsApp</span> <span class="opt" data-t="opt2">(nem kötelező)</span></label>
+      <label for="telefon"><span data-t="lPhone">Telefon</span> <span class="opt" data-t="opt2">(nem kötelező)</span></label>
       <input id="telefon" name="telefon" type="tel" maxlength="40">
 
       <label for="cel"><span data-t="lGoal">Mire kell az oldal?</span> <span class="opt" data-t="opt4">(nem kötelező)</span></label>
       <input id="cel" name="mire_kell" maxlength="200" data-ph="phGoal" placeholder="pl. bemutatkozás, időpontfoglalás, árlista">
-
-      <label for="mikor"><span data-t="lWhen">Mikorra szeretnéd?</span> <span class="opt" data-t="opt5">(nem kötelező)</span></label>
-      <input id="mikor" name="mikorra" maxlength="80" data-ph="phWhen" placeholder="pl. minél előbb, tavaszra">
 
       <label for="uzenet"><span data-t="lMsg">Amit még tudnom kell</span> <span class="opt" data-t="opt3">(nem kötelező)</span></label>
       <textarea id="uzenet" name="uzenet" maxlength="2000" data-ph="phMsg" placeholder="pl. milyen nyelven legyen az oldal, mi a legfontosabb a vevőidnek"></textarea>
@@ -124,12 +129,12 @@
     </form>
     <div class="thanks" id="thanks">
       <h2 data-t="tH">Köszönöm, megkaptam!</h2>
-      <p data-t="tP">Néhány napon belül e-mailben küldöm a weboldalad linkjét. Ha addig kérdésed van: reveszmarc@gmail.com</p>
+      <p data-t="tP">Hamarosan írok e-mailben a marton@tekingxtraweb.com címről. Ha nem látod, nézd meg a spam mappát is.</p>
       <p><a href="/hu/" id="tBackLink" data-t="tBack">Vissza a főoldalra</a></p>
     </div>
   </section>
 </main>
-<footer>TekingXtra · Révész Márton · <a href="mailto:reveszmarc@gmail.com">reveszmarc@gmail.com</a>
+<footer>TekingXtra · Révész Márton · <a href="mailto:marton@tekingxtraweb.com">marton@tekingxtraweb.com</a>
   <nav aria-label="Jogi információk"><a href="/hu/#impressum" data-legal="impressum" data-t="fImp">Impresszum</a>·<a href="/hu/#privacy" data-legal="privacy" data-t="fPriv">Adatvédelem</a>·<a href="/hu/#terms" data-legal="terms" data-t="fTerms">ÁSZF</a></nav>
 </footer>
 
@@ -139,24 +144,26 @@
     hu: { title:'Ingyenes weboldal – TekingXtra', subj:'Új előnézet-kérés – tekingxtra.com' },
     de: { title:'Kostenlose Website – TekingXtra', subj:'Neue Vorschau-Anfrage – tekingxtra.com',
       h1:'Ich erstelle Ihre Website kostenlos',
-      lead:'In wenigen Tagen erstelle ich Ihre Website – kostenlos und unverbindlich. Erst ansehen, dann entscheiden.',
-      s1:'Sie füllen das kurze Formular aus (1 Minute).', s2:'Innerhalb weniger Tage schicke ich Ihnen den Link zur fertigen Website per E-Mail.', s3:'Gefällt sie Ihnen, stellen wir sie online. Wenn nicht, ist nichts zu tun.',
+      lead:'Ich erstelle Ihre Website – kostenlos und unverbindlich. Erst ansehen, dann entscheiden.',
+      s1:'Sie füllen das kurze Formular aus (1 Minute).', s2:'Ich melde mich in Kürze per E-Mail und schicke Ihnen den Link zur fertigen Website.', s3:'Gefällt sie Ihnen, stellen wir sie online. Wenn nicht, ist nichts zu tun.',
       price:'Die Erstellung ist kostenlos. Wenn Sie die Website online haben möchten, beginnt das Monatspaket bei 50 CHF bzw. 50 EUR (Hosting, Wartung, kleinere Änderungen). Keine Mindestlaufzeit, mit einer E-Mail kündbar, und bei Kündigung erhalten Sie die Dateien Ihrer Website.',
       lBiz:'Name Ihres Betriebs und was Sie anbieten', phBiz:'z. B. Coiffeur Anna – Damen & Herren', lCity:'Ort / Land', phCity:'z. B. Zürich, Schweiz',
       lMail:'E-Mail-Adresse (dorthin schicke ich den Link)', phMail:'name@beispiel.ch', lSite:'Bestehende Website oder Facebook/Instagram', opt:'(optional)', opt2:'(optional)', opt3:'(optional)',
-      lPhone:'Telefon / WhatsApp', lGoal:'Wofür brauchen Sie die Website?', phGoal:'z. B. Vorstellung, Terminbuchung, Preisliste', lWhen:'Bis wann?', phWhen:'z. B. so bald wie möglich', opt4:'(optional)', opt5:'(optional)', lMsg:'Was ich sonst noch wissen sollte', phMsg:'z. B. Sprache der Website, was Ihren Kunden am wichtigsten ist',
+      lPhone:'Telefon', lGoal:'Wofür brauchen Sie die Website?', phGoal:'z. B. Vorstellung, Terminbuchung, Preisliste', opt4:'(optional)', lMsg:'Was ich sonst noch wissen sollte', phMsg:'z. B. Sprache der Website, was Ihren Kunden am wichtigsten ist',
+      lReg:'Haben Sie ein angemeldetes Unternehmen (Einzelunternehmen oder Firma)?', oReg0:'Bitte wählen…', oReg1:'ja', oReg2:'in Gründung', oReg3:'nein',
       btn:'Kostenlose Website anfordern', note:'Ihre Angaben verwende ich nur für die Vorschau und meine Antwort. Das Formular wird über den Dienst FormSubmit per E-Mail übermittelt. Details: <a href="/#privacy" data-legal="privacy">Datenschutz</a>.',
-      tH:'Danke, ist angekommen!', tP:'Innerhalb weniger Tage schicke ich Ihnen den Link per E-Mail. Fragen bis dahin: reveszmarc@gmail.com', tBack:'Zurück zur Startseite', fImp:'Impressum', fPriv:'Datenschutz', fTerms:'AGB' },
+      tH:'Danke, ist angekommen!', tP:'Ich melde mich in Kürze per E-Mail von marton@tekingxtraweb.com. Bitte schauen Sie auch im Spam-Ordner nach.', tBack:'Zurück zur Startseite', fImp:'Impressum', fPriv:'Datenschutz', fTerms:'AGB' },
     en: { title:'Free website – TekingXtra', subj:'New preview request – tekingxtra.com',
       h1:'I’ll build your website for free',
-      lead:'Within a few days I build your website – free and with no strings attached. See it first, then decide.',
-      s1:'Fill in the short form (1 minute).', s2:'Within a few days I email you the link to your finished website.', s3:'If you like it, we put it live. If not, there’s nothing to do.',
+      lead:'I build your website – free and with no strings attached. See it first, then decide.',
+      s1:'Fill in the short form (1 minute).', s2:'I’ll email you shortly and send the link to your finished website.', s3:'If you like it, we put it live. If not, there’s nothing to do.',
       price:'Building it is free. If you want the website live, the monthly plan starts at 50 EUR or 50 CHF (hosting, maintenance, small changes). No minimum term, cancel with one email, and when you cancel you get the files of your website.',
       lBiz:'Business name and what you do', phBiz:'e.g. Anna’s Salon – hairdresser', lCity:'City / country', phCity:'e.g. Zurich, Switzerland',
       lMail:'Email address (I’ll send the link here)', phMail:'name@example.com', lSite:'Existing website or Facebook/Instagram', opt:'(optional)', opt2:'(optional)', opt3:'(optional)',
-      lPhone:'Phone / WhatsApp', lGoal:'What do you need the site for?', phGoal:'e.g. introduction, bookings, price list', lWhen:'By when?', phWhen:'e.g. as soon as possible', opt4:'(optional)', opt5:'(optional)', lMsg:'Anything else I should know', phMsg:'e.g. website language, what matters most to your customers',
+      lPhone:'Phone', lGoal:'What do you need the site for?', phGoal:'e.g. introduction, bookings, price list', opt4:'(optional)', lMsg:'Anything else I should know', phMsg:'e.g. website language, what matters most to your customers',
+      lReg:'Do you have a registered business (sole trader or company)?', oReg0:'Please choose…', oReg1:'yes', oReg2:'setting it up now', oReg3:'no',
       btn:'Get my free website', note:'I only use your details for the preview and my reply. The form is forwarded by email via the FormSubmit service. Details: <a href="/en/#privacy" data-legal="privacy">Privacy</a>.',
-      tH:'Thanks, got it!', tP:'Within a few days I’ll email you the link. Questions until then: reveszmarc@gmail.com', tBack:'Back to the homepage', fImp:'Legal notice', fPriv:'Privacy', fTerms:'Terms' }
+      tH:'Thanks, got it!', tP:'I’ll email you shortly from marton@tekingxtraweb.com. Please check your spam folder too.', tBack:'Back to the homepage', fImp:'Legal notice', fPriv:'Privacy', fTerms:'Terms' }
   };
   var q = new URLSearchParams(location.search);
   var def = document.documentElement.getAttribute('data-default') || 'hu';
@@ -177,9 +184,9 @@
   var PAGE = { hu:'/hu/', de:'/', en:'/en/' }[lang];
   var backLink = document.getElementById('tBackLink'); if (backLink) backLink.setAttribute('href', PAGE);
   var FORMNOTE = {
-    hu:'<b>Az előnézet-űrlapról:</b> az itt megadott adatokat (vállalkozás neve, város/ország, e-mail-cím, és ha megadod: weboldal, telefon, üzenet) kizárólag az ingyenes előnézet elkészítéséhez és a válaszhoz használom. Az űrlapot a FormSubmit (formsubmit.co) külső szolgáltatás továbbítja e-mailben a reveszmarc@gmail.com és a marton@tekingxtraweb.com címre. Jogalap: a kérésedre történő, szerződést előkészítő lépés (GDPR 6. cikk (1) b)).',
-    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name des Betriebs, Ort/Land, E-Mail-Adresse und, falls angegeben, Website, Telefon, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular wird über den externen Dienst FormSubmit (formsubmit.co) per E-Mail an reveszmarc@gmail.com und marton@tekingxtraweb.com übermittelt. Rechtsgrundlage: vorvertragliche Massnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
-    en:'<b>About the preview form:</b> the details you enter here (business name, city/country, email address and, if provided, website, phone, message) are used only to create your free preview and to reply to you. The form is forwarded by email to reveszmarc@gmail.com and marton@tekingxtraweb.com via the external service FormSubmit (formsubmit.co). Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).'
+    hu:'<b>Az előnézet-űrlapról:</b> az itt megadott adatokat (vállalkozás neve, város/ország, e-mail-cím, és ha megadod: weboldal, telefon, üzenet) kizárólag az ingyenes előnézet elkészítéséhez és a válaszhoz használom. Az űrlapot a FormSubmit (formsubmit.co) külső szolgáltatás továbbítja e-mailben a marton@tekingxtraweb.com címre. Jogalap: a kérésedre történő, szerződést előkészítő lépés (GDPR 6. cikk (1) b)).',
+    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name des Betriebs, Ort/Land, E-Mail-Adresse und, falls angegeben, Website, Telefon, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular wird über den externen Dienst FormSubmit (formsubmit.co) per E-Mail an marton@tekingxtraweb.com übermittelt. Rechtsgrundlage: vorvertragliche Massnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
+    en:'<b>About the preview form:</b> the details you enter here (business name, city/country, email address and, if provided, website, phone, message) are used only to create your free preview and to reply to you. The form is forwarded by email to marton@tekingxtraweb.com via the external service FormSubmit (formsubmit.co). Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).'
   }[lang];
   var legalReady = null;
   function loadLegal(){
