@@ -42,9 +42,18 @@
   button { margin-top:20px; width:100%; background:var(--cta); color:#fff; border:0; border-radius:12px; padding:15px 18px; font:inherit; font-weight:700; font-size:17px; cursor:pointer; }
   button:hover { background:var(--cta-dark); }
   .small { font-size:13px; color:var(--muted); margin-top:12px; }
-  .hp { position:absolute; left:-9999px; }
   .thanks { display:none; background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; }
   .thanks h2 { color:var(--navy); margin-top:0; }
+  .thanks h2:focus { outline:none; }
+  .thanks { overflow-wrap:anywhere; }
+  .thanks .btn { display:block; margin-top:18px; text-align:center; text-decoration:none; background:var(--cta); color:#fff; border-radius:12px; padding:15px 18px; font-weight:700; font-size:17px; }
+  .thanks .btn:hover { background:var(--cta-dark); }
+  .thanks .alt-note { margin:24px 0 8px; font-size:15px; }
+  .thanks textarea { min-height:200px; font-size:14px; line-height:1.45; background:var(--paper); }
+  .thanks button.alt { margin-top:12px; background:#fff; color:var(--navy); border:1px solid #CBD5E1; }
+  .thanks button.alt:hover { background:var(--paper); }
+  .thanks .links { margin:18px 0 0; font-size:15px; }
+  .thanks .links a { display:inline-block; margin:0 18px 6px 0; }
   main.done { grid-template-columns:1fr; max-width:640px; }
   main.done > section:first-child { display:none; }
   footer { text-align:center; font-size:13px; color:var(--muted); padding:0 16px 32px; }
@@ -82,7 +91,7 @@
     <h1 data-t="h1">Ingyen elkészítem a weboldaladat</h1>
     <p class="lead" data-t="lead">Elkészítem a weboldaladat – ingyen, kötelezettség nélkül. Előbb megnézed, aztán döntesz.</p>
     <ul class="steps">
-      <li><b>1</b><span data-t="s1">Kitöltöd a rövid űrlapot (1 perc).</span></li>
+      <li><b>1</b><span data-t="s1">Kitöltöd a rövid űrlapot (1 perc), és elküldöd a megnyíló e-mailt.</span></li>
       <li><b>2</b><span data-t="s2">Hamarosan írok e-mailben, és küldöm a kész oldal linkjét.</span></li>
       <li><b>3</b><span data-t="s3">Ha tetszik, élesítjük. Ha nem, nincs vele dolgod.</span></li>
     </ul>
@@ -90,13 +99,8 @@
   </section>
 
   <section>
-    <form id="f" action="https://formsubmit.co/marton@tekingxtraweb.com" method="POST">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_subject" id="subj" value="Új előnézet-kérés – tekingxtra.com">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" id="next" value="https://tekingxtra.com/elonezet/?koszonjuk=1">
+    <form id="f" action="mailto:marton@tekingxtraweb.com" method="post" enctype="text/plain">
       <input type="hidden" name="nyelv" id="nyelv" value="hu">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
 
       <label for="vallalkozas" data-t="lBiz">Vállalkozás neve és mivel foglalkozik</label>
       <input id="vallalkozas" name="vallalkozas" required maxlength="200" data-ph="phBiz" placeholder="pl. Anna Szalon – fodrászat">
@@ -128,12 +132,17 @@
       <textarea id="uzenet" name="uzenet" maxlength="2000" data-ph="phMsg" placeholder="pl. milyen nyelven legyen az oldal, mi a legfontosabb a vevőidnek"></textarea>
 
       <button type="submit" data-t="btn">Kérem az ingyenes weboldalt</button>
-      <p class="small" data-t="note">Az adataidat csak az előnézethez és a válaszhoz használom. Az űrlapot a FormSubmit szolgáltatás továbbítja e-mailben. Részletek: <a href="/hu/#privacy" data-legal="privacy">Adatvédelem</a>.</p>
+      <p class="small" data-t="note">A gomb a saját levelezőprogramodat nyitja meg a kitöltött üzenettel; akkor kapom meg, amikor ott elküldöd. Az adataidat csak az előnézethez és a válaszhoz használom. Részletek: <a href="/hu/#privacy" data-legal="privacy">Adatvédelem</a>.</p>
     </form>
     <div class="thanks" id="thanks">
-      <h2 data-t="tH">Köszönöm, megkaptam!</h2>
-      <p data-t="tP">Hamarosan írok e-mailben a marton@tekingxtraweb.com címről. Ha nem látod, nézd meg a spam mappát is.</p>
-      <p><a href="/hu/" id="tBackLink" data-t="tBack">Vissza a főoldalra</a></p>
+      <h2 id="tHead" tabindex="-1" data-t="tH">Már csak egy lépés: küldd el az e-mailt</h2>
+      <p data-t="tP">A kitöltött üzenet megnyílt a levelezőprogramodban. Ott nyomd meg a Küldés gombot – a kérésed akkor érkezik meg hozzám.</p>
+      <a class="btn" id="mailLink" href="mailto:marton@tekingxtraweb.com" data-t="tOpen">Levelező megnyitása</a>
+      <p class="alt-note" data-t="tAlt">Nem nyílt meg semmi? Másold ki az alábbi szöveget, és küldd el e-mailben erre a címre: <b>marton@tekingxtraweb.com</b></p>
+      <textarea id="mailText" readonly rows="10" aria-label="Az e-mail szövege"></textarea>
+      <button type="button" class="alt" id="copyBtn" data-t="tCopy">Szöveg másolása</button>
+      <p class="small" data-t="tAfter">A válaszom a marton@tekingxtraweb.com címről jön. Ha nem látod, nézd meg a spam mappát is.</p>
+      <p class="links"><a href="#f" id="tEditLink" data-t="tEdit">Vissza az űrlaphoz</a><a href="/hu/" id="tBackLink" data-t="tBack">Vissza a főoldalra</a></p>
     </div>
   </section>
 </main>
@@ -144,29 +153,45 @@
 <script>
 (function(){
   var T = {
-    hu: { title:'Ingyenes weboldal – TekingXtra', subj:'Új előnézet-kérés – tekingxtra.com' },
-    de: { title:'Kostenlose Website – TekingXtra', subj:'Neue Vorschau-Anfrage – tekingxtra.com',
+    hu: { title:'Ingyenes weboldal – TekingXtra', subj:'Ingyenes weboldalt kérek – tekingxtra.com',
+      tCopy:'Szöveg másolása', tCopied:'Kimásolva', tArea:'Az e-mail szövege',
+      mHi:'Szia!', mAsk:'Ingyenes weboldalt szeretnék kérni.', mBiz:'Vállalkozás', mCity:'Város / ország', mMail:'E-mail-cím', mReg:'Bejegyzett vállalkozás',
+      mSite:'Meglévő oldal', mPhone:'Telefon', mGoal:'Mire kell az oldal', mMsg:'Megjegyzés',
+      mFoot:'Az űrlap nyelve: hu – küldve a tekingxtra.com űrlapjáról', mMore:'[…] (a folytatás az oldalon, a másolható szövegben)' },
+    de: { title:'Kostenlose Website – TekingXtra', subj:'Anfrage: kostenlose Website – tekingxtra.com',
       h1:'Ich erstelle Ihre Website kostenlos',
       lead:'Ich erstelle Ihre Website – kostenlos und unverbindlich. Erst ansehen, dann entscheiden.',
-      s1:'Sie füllen das kurze Formular aus (1 Minute).', s2:'Ich melde mich in Kürze per E-Mail und schicke Ihnen den Link zur fertigen Website.', s3:'Gefällt sie Ihnen, stellen wir sie online. Wenn nicht, ist nichts zu tun.',
+      s1:'Sie füllen das kurze Formular aus (1 Minute) und senden die E-Mail ab, die sich öffnet.', s2:'Ich melde mich in Kürze per E-Mail und schicke Ihnen den Link zur fertigen Website.', s3:'Gefällt sie Ihnen, stellen wir sie online. Wenn nicht, ist nichts zu tun.',
       price:'Die Erstellung ist kostenlos. Wenn Sie die Website online haben möchten, beginnt das Monatspaket bei 50 CHF bzw. 50 EUR (Hosting, Wartung, kleinere Änderungen). Keine Mindestlaufzeit, mit einer E-Mail kündbar, und bei Kündigung erhalten Sie die Dateien Ihrer Website.',
       lBiz:'Name Ihres Betriebs und was Sie anbieten', phBiz:'z. B. Coiffeur Anna – Damen & Herren', lCity:'Ort / Land', phCity:'z. B. Zürich, Schweiz',
       lMail:'E-Mail-Adresse (dorthin schicke ich den Link)', phMail:'name@beispiel.ch', lSite:'Bestehende Website oder Facebook/Instagram', opt:'(optional)', opt2:'(optional)', opt3:'(optional)',
       lPhone:'Telefon', lGoal:'Wofür brauchen Sie die Website?', phGoal:'z. B. Vorstellung, Terminbuchung, Preisliste', opt4:'(optional)', lMsg:'Was ich sonst noch wissen sollte', phMsg:'z. B. Sprache der Website, was Ihren Kunden am wichtigsten ist',
       lReg:'Haben Sie ein angemeldetes Unternehmen (Einzelunternehmen oder Firma)?', oReg0:'Bitte wählen…', oReg1:'ja', oReg2:'in Gründung', oReg3:'nein',
-      btn:'Kostenlose Website anfordern', note:'Ihre Angaben verwende ich nur für die Vorschau und meine Antwort. Das Formular wird über den Dienst FormSubmit per E-Mail übermittelt. Details: <a href="/#privacy" data-legal="privacy">Datenschutz</a>.',
-      tH:'Danke, ist angekommen!', tP:'Ich melde mich in Kürze per E-Mail von marton@tekingxtraweb.com. Bitte schauen Sie auch im Spam-Ordner nach.', tBack:'Zurück zur Startseite', fImp:'Impressum', fPriv:'Datenschutz', fTerms:'AGB' },
-    en: { title:'Free website – TekingXtra', subj:'New preview request – tekingxtra.com',
+      btn:'Kostenlose Website anfordern', note:'Die Schaltfläche öffnet Ihr eigenes E-Mail-Programm mit der ausgefüllten Nachricht; ich erhalte sie erst, wenn Sie sie dort absenden. Ihre Angaben verwende ich nur für die Vorschau und meine Antwort. Details: <a href="/#privacy" data-legal="privacy">Datenschutz</a>.',
+      tH:'Nur noch ein Schritt: E-Mail absenden', tP:'Die ausgefüllte Nachricht hat sich in Ihrem E-Mail-Programm geöffnet. Senden Sie sie dort ab – erst dann kommt Ihre Anfrage bei mir an.',
+      tOpen:'E-Mail-Programm öffnen', tAlt:'Es hat sich nichts geöffnet? Kopieren Sie den Text unten und senden Sie ihn per E-Mail an: <b>marton@tekingxtraweb.com</b>',
+      tCopy:'Text kopieren', tCopied:'Kopiert', tArea:'Text der E-Mail', tAfter:'Meine Antwort kommt von marton@tekingxtraweb.com. Bitte schauen Sie auch im Spam-Ordner nach.',
+      tEdit:'Zurück zum Formular', tBack:'Zurück zur Startseite',
+      mHi:'Guten Tag', mAsk:'Ich möchte eine kostenlose Website anfragen.', mBiz:'Betrieb', mCity:'Ort / Land', mMail:'E-Mail-Adresse', mReg:'Angemeldetes Unternehmen',
+      mSite:'Bestehende Website', mPhone:'Telefon', mGoal:'Zweck der Website', mMsg:'Anmerkung',
+      mFoot:'Formularsprache: de – gesendet über das Formular auf tekingxtra.com', mMore:'[…] (Fortsetzung im kopierbaren Text auf der Seite)', fImp:'Impressum', fPriv:'Datenschutz', fTerms:'AGB' },
+    en: { title:'Free website – TekingXtra', subj:'Request: free website – tekingxtra.com',
       h1:'I’ll build your website for free',
       lead:'I build your website – free and with no strings attached. See it first, then decide.',
-      s1:'Fill in the short form (1 minute).', s2:'I’ll email you shortly and send the link to your finished website.', s3:'If you like it, we put it live. If not, there’s nothing to do.',
+      s1:'Fill in the short form (1 minute) and send the email that opens.', s2:'I’ll email you shortly and send the link to your finished website.', s3:'If you like it, we put it live. If not, there’s nothing to do.',
       price:'Building it is free. If you want the website live, the monthly plan starts at 50 EUR or 50 CHF (hosting, maintenance, small changes). No minimum term, cancel with one email, and when you cancel you get the files of your website.',
       lBiz:'Business name and what you do', phBiz:'e.g. Anna’s Salon – hairdresser', lCity:'City / country', phCity:'e.g. Zurich, Switzerland',
       lMail:'Email address (I’ll send the link here)', phMail:'name@example.com', lSite:'Existing website or Facebook/Instagram', opt:'(optional)', opt2:'(optional)', opt3:'(optional)',
       lPhone:'Phone', lGoal:'What do you need the site for?', phGoal:'e.g. introduction, bookings, price list', opt4:'(optional)', lMsg:'Anything else I should know', phMsg:'e.g. website language, what matters most to your customers',
       lReg:'Do you have a registered business (sole trader or company)?', oReg0:'Please choose…', oReg1:'yes', oReg2:'setting it up now', oReg3:'no',
-      btn:'Get my free website', note:'I only use your details for the preview and my reply. The form is forwarded by email via the FormSubmit service. Details: <a href="/en/#privacy" data-legal="privacy">Privacy</a>.',
-      tH:'Thanks, got it!', tP:'I’ll email you shortly from marton@tekingxtraweb.com. Please check your spam folder too.', tBack:'Back to the homepage', fImp:'Legal notice', fPriv:'Privacy', fTerms:'Terms' }
+      btn:'Get my free website', note:'The button opens your own email app with the message filled in; I receive it only when you send it there. I only use your details for the preview and my reply. Details: <a href="/en/#privacy" data-legal="privacy">Privacy</a>.',
+      tH:'One more step: send the email', tP:'The filled-in message has opened in your email app. Press Send there – that’s when your request reaches me.',
+      tOpen:'Open email app', tAlt:'Nothing opened? Copy the text below and email it to: <b>marton@tekingxtraweb.com</b>',
+      tCopy:'Copy text', tCopied:'Copied', tArea:'Text of the email', tAfter:'My reply comes from marton@tekingxtraweb.com. Please check your spam folder too.',
+      tEdit:'Back to the form', tBack:'Back to the homepage',
+      mHi:'Hello,', mAsk:'I would like to request a free website.', mBiz:'Business', mCity:'City / country', mMail:'Email address', mReg:'Registered business',
+      mSite:'Existing website', mPhone:'Phone', mGoal:'Purpose of the site', mMsg:'Note',
+      mFoot:'Form language: en – sent from the form on tekingxtra.com', mMore:'[…] (continued in the copyable text on the page)', fImp:'Legal notice', fPriv:'Privacy', fTerms:'Terms' }
   };
   var q = new URLSearchParams(location.search);
   var def = document.documentElement.getAttribute('data-default') || 'hu';
@@ -174,9 +199,7 @@
   var L = T[lang];
   document.documentElement.lang = lang;
   document.title = L.title;
-  document.getElementById('subj').value = L.subj;
   document.getElementById('nyelv').value = lang;
-  document.getElementById('next').value = 'https://tekingxtra.com/elonezet/?lang=' + lang + '&koszonjuk=1';
   if (lang !== 'hu') {
     document.querySelectorAll('[data-t]').forEach(function(e){ var k=e.getAttribute('data-t'); if (L[k]) e.innerHTML = L[k]; });
     document.querySelectorAll('[data-ph]').forEach(function(e){ var k=e.getAttribute('data-ph'); if (L[k]) e.placeholder = L[k]; });
@@ -187,9 +210,9 @@
   var PAGE = { hu:'/hu/', de:'/', en:'/en/' }[lang];
   var backLink = document.getElementById('tBackLink'); if (backLink) backLink.setAttribute('href', PAGE);
   var FORMNOTE = {
-    hu:'<b>Az előnézet-űrlapról:</b> az itt megadott adatokat (vállalkozás neve és tevékenysége, város/ország, e-mail-cím, van-e bejegyzett vállalkozásod, az űrlap nyelve, és ha megadod: weboldal, telefon, az oldal célja, üzenet) kizárólag az ingyenes előnézet elkészítéséhez és a válaszhoz használom. Az űrlapot a FormSubmit (formsubmit.co) külső szolgáltatás továbbítja e-mailben a marton@tekingxtraweb.com címre. Jogalap: a kérésedre történő, szerződést előkészítő lépés (GDPR 6. cikk (1) b)).',
-    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name und Tätigkeit des Betriebs, Ort/Land, E-Mail-Adresse, ob Ihr Unternehmen angemeldet ist, Formularsprache und, falls angegeben, Website, Telefon, Zweck der Website, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular wird über den externen Dienst FormSubmit (formsubmit.co) per E-Mail an marton@tekingxtraweb.com übermittelt. Rechtsgrundlage: vorvertragliche Massnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
-    en:'<b>About the preview form:</b> the details you enter here (business name and activity, city/country, email address, whether your business is registered, form language and, if provided, website, phone, purpose of the site, message) are used only to create your free preview and to reply to you. The form is forwarded by email to marton@tekingxtraweb.com via the external service FormSubmit (formsubmit.co). Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).'
+    hu:'<b>Az előnézet-űrlapról:</b> az itt megadott adatokat (vállalkozás neve és tevékenysége, város/ország, e-mail-cím, van-e bejegyzett vállalkozásod, az űrlap nyelve, és ha megadod: weboldal, telefon, az oldal célja, üzenet) kizárólag az ingyenes előnézet elkészítéséhez és a válaszhoz használom. Az űrlap külső szolgáltatónak nem továbbít adatot: a gombja a saját levelezőprogramodban nyit meg egy kitöltött e-mailt, és az adatok akkor jutnak el hozzám (marton@tekingxtraweb.com), amikor azt elküldöd. Jogalap: a kérésedre történő, szerződést előkészítő lépés (GDPR 6. cikk (1) b)).',
+    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name und Tätigkeit des Betriebs, Ort/Land, E-Mail-Adresse, ob Ihr Unternehmen angemeldet ist, Formularsprache und, falls angegeben, Website, Telefon, Zweck der Website, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular übermittelt keine Daten an einen externen Dienst: Die Schaltfläche öffnet in Ihrem eigenen E-Mail-Programm eine ausgefüllte Nachricht, und die Angaben erreichen mich (marton@tekingxtraweb.com) erst, wenn Sie diese E-Mail absenden. Rechtsgrundlage: vorvertragliche Massnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
+    en:'<b>About the preview form:</b> the details you enter here (business name and activity, city/country, email address, whether your business is registered, form language and, if provided, website, phone, purpose of the site, message) are used only to create your free preview and to reply to you. The form does not send data to any external service: its button opens a pre-filled message in your own email app, and the details reach me (marton@tekingxtraweb.com) only when you send that email. Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).'
   }[lang];
   var legalReady = null;
   function loadLegal(){
@@ -217,7 +240,43 @@
     a.addEventListener('click', function(e){ e.preventDefault(); openLegal(a.getAttribute('data-legal')); });
   });
   if (/^#(impressum|privacy|terms)$/.test(location.hash)) openLegal(location.hash.slice(1));
-  if (q.get('koszonjuk')) { document.getElementById('f').style.display='none'; document.getElementById('thanks').style.display='block'; document.querySelector('main').className='done'; }
+  // Küldés: külső űrlapszolgáltató nincs. A gomb a látogató saját levelezőprogramját nyitja meg a kitöltött üzenettel;
+  // ha az nem nyílik meg, a szöveg az oldalról kimásolható és kézzel elküldhető.
+  var TO = 'marton@tekingxtraweb.com';
+  var form = document.getElementById('f'), panel = document.getElementById('thanks'), mainEl = document.querySelector('main');
+  var mailLink = document.getElementById('mailLink'), mailText = document.getElementById('mailText'), copyBtn = document.getElementById('copyBtn');
+  mailText.setAttribute('aria-label', L.tArea);
+  function val(id){ return document.getElementById(id).value.replace(/^\s+|\s+$/g, ''); }
+  function buildBody(msgMax){
+    var reg = document.getElementById('bejegyzett'), msg = val('uzenet');
+    if (msgMax !== null && msg.length > msgMax) msg = (msg.slice(0, msgMax) + ' ' + L.mMore).replace(/^\s+/, '');
+    var rows = [[L.mBiz, val('vallalkozas')], [L.mCity, val('varos')], [L.mMail, val('email')], [L.mReg, reg.options[reg.selectedIndex].text],
+                [L.mSite, val('oldal')], [L.mPhone, val('telefon')], [L.mGoal, val('cel')], [L.mMsg, msg]];
+    var out = [L.mHi, '', L.mAsk, ''];
+    rows.forEach(function(r){ if (r[1]) out.push(r[0] + ': ' + r[1]); });
+    out.push('', '(' + L.mFoot + ')');
+    return out.join('\n');
+  }
+  function mailto(body){ return 'mailto:' + TO + '?subject=' + encodeURIComponent(L.subj) + '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n')); }
+  function show(done){ form.style.display = done ? 'none' : ''; panel.style.display = done ? 'block' : 'none'; mainEl.className = done ? 'done' : ''; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var full = buildBody(null), url = mailto(full), max = val('uzenet').length;
+    // Nagyon hosszú link egyes levelezőkben nem nyílik meg: a linkben a megjegyzést rövidítjük, a teljes szöveg az oldalon marad.
+    while (url.length > 1900 && max > 0) { max = Math.max(0, max - 100); url = mailto(buildBody(max)); }
+    mailText.value = full;
+    mailLink.setAttribute('href', url);
+    show(true);
+    window.scrollTo(0, 0);
+    document.getElementById('tHead').focus();
+    mailLink.click();
+  });
+  copyBtn.addEventListener('click', function(){
+    function ok(){ copyBtn.textContent = L.tCopied; setTimeout(function(){ copyBtn.textContent = L.tCopy; }, 2000); }
+    function regi(){ mailText.focus(); mailText.select(); try { if (document.execCommand('copy')) ok(); } catch (err) {} }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mailText.value).then(ok, regi); else regi();
+  });
+  document.getElementById('tEditLink').addEventListener('click', function(e){ e.preventDefault(); show(false); document.getElementById('vallalkozas').focus(); });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68dadffcb2584e31b6f7c4dd2b57a711"}'></script><!-- End Cloudflare Web Analytics --></body>
