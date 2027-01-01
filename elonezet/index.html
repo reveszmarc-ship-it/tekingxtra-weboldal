@@ -45,6 +45,8 @@
   .hp { position:absolute; left:-9999px; }
   .thanks { display:none; background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; }
   .thanks h2 { color:var(--navy); margin-top:0; }
+  main.done { grid-template-columns:1fr; max-width:640px; }
+  main.done > section:first-child { display:none; }
   footer { text-align:center; font-size:13px; color:var(--muted); padding:0 16px 32px; }
   footer nav { margin-top:8px; }
   footer nav a { margin:0 6px; }
@@ -185,9 +187,9 @@
   var PAGE = { hu:'/hu/', de:'/', en:'/en/' }[lang];
   var backLink = document.getElementById('tBackLink'); if (backLink) backLink.setAttribute('href', PAGE);
   var FORMNOTE = {
-    hu:'<b>Az előnézet-űrlapról:</b> az itt megadott adatokat (vállalkozás neve, város/ország, e-mail-cím, és ha megadod: weboldal, telefon, üzenet) kizárólag az ingyenes előnézet elkészítéséhez és a válaszhoz használom. Az űrlapot a FormSubmit (formsubmit.co) külső szolgáltatás továbbítja e-mailben a marton@tekingxtraweb.com címre. Jogalap: a kérésedre történő, szerződést előkészítő lépés (GDPR 6. cikk (1) b)).',
-    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name des Betriebs, Ort/Land, E-Mail-Adresse und, falls angegeben, Website, Telefon, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular wird über den externen Dienst FormSubmit (formsubmit.co) per E-Mail an marton@tekingxtraweb.com übermittelt. Rechtsgrundlage: vorvertragliche Massnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
-    en:'<b>About the preview form:</b> the details you enter here (business name, city/country, email address and, if provided, website, phone, message) are used only to create your free preview and to reply to you. The form is forwarded by email to marton@tekingxtraweb.com via the external service FormSubmit (formsubmit.co). Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).'
+    hu:'<b>Az előnézet-űrlapról:</b> az itt megadott adatokat (vállalkozás neve és tevékenysége, város/ország, e-mail-cím, van-e bejegyzett vállalkozásod, az űrlap nyelve, és ha megadod: weboldal, telefon, az oldal célja, üzenet) kizárólag az ingyenes előnézet elkészítéséhez és a válaszhoz használom. Az űrlapot a FormSubmit (formsubmit.co) külső szolgáltatás továbbítja e-mailben a marton@tekingxtraweb.com címre. Jogalap: a kérésedre történő, szerződést előkészítő lépés (GDPR 6. cikk (1) b)).',
+    de:'<b>Zum Vorschau-Formular:</b> Die hier eingegebenen Angaben (Name und Tätigkeit des Betriebs, Ort/Land, E-Mail-Adresse, ob Ihr Unternehmen angemeldet ist, Formularsprache und, falls angegeben, Website, Telefon, Zweck der Website, Nachricht) verwende ich nur für die kostenlose Vorschau und meine Antwort. Das Formular wird über den externen Dienst FormSubmit (formsubmit.co) per E-Mail an marton@tekingxtraweb.com übermittelt. Rechtsgrundlage: vorvertragliche Massnahme auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).',
+    en:'<b>About the preview form:</b> the details you enter here (business name and activity, city/country, email address, whether your business is registered, form language and, if provided, website, phone, purpose of the site, message) are used only to create your free preview and to reply to you. The form is forwarded by email to marton@tekingxtraweb.com via the external service FormSubmit (formsubmit.co). Legal basis: steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).'
   }[lang];
   var legalReady = null;
   function loadLegal(){
@@ -215,7 +217,7 @@
     a.addEventListener('click', function(e){ e.preventDefault(); openLegal(a.getAttribute('data-legal')); });
   });
   if (/^#(impressum|privacy|terms)$/.test(location.hash)) openLegal(location.hash.slice(1));
-  if (q.get('koszonjuk')) { document.getElementById('f').style.display='none'; document.getElementById('thanks').style.display='block'; }
+  if (q.get('koszonjuk')) { document.getElementById('f').style.display='none'; document.getElementById('thanks').style.display='block'; document.querySelector('main').className='done'; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68dadffcb2584e31b6f7c4dd2b57a711"}'></script><!-- End Cloudflare Web Analytics --></body>
