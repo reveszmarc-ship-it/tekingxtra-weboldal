@@ -249,7 +249,7 @@
   function val(id){ return document.getElementById(id).value.replace(/^\s+|\s+$/g, ''); }
   function buildBody(msgMax){
     var reg = document.getElementById('bejegyzett'), msg = val('uzenet');
-    if (msgMax !== null && msg.length > msgMax) msg = (msg.slice(0, msgMax) + ' ' + L.mMore).replace(/^\s+/, '');
+    if (msgMax !== null && msg.length > msgMax) msg = (msg.slice(0, msgMax).replace(/[\uD800-\uDBFF]$/, '') + ' ' + L.mMore).replace(/^\s+/, '');
     var rows = [[L.mBiz, val('vallalkozas')], [L.mCity, val('varos')], [L.mMail, val('email')], [L.mReg, reg.options[reg.selectedIndex].text],
                 [L.mSite, val('oldal')], [L.mPhone, val('telefon')], [L.mGoal, val('cel')], [L.mMsg, msg]];
     var out = [L.mHi, '', L.mAsk, ''];
